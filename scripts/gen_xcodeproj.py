@@ -52,7 +52,7 @@ add(p_fw, '{isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files =
 add(p_res, f'{{isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = {lst(res_builds)}; runOnlyForDeploymentPostprocessing = 0; }}')
 
 def settings(d): return "{" + " ".join(f"{k} = {v};" for k, v in d.items()) + "}"
-common = {"ALWAYS_SEARCH_USER_PATHS": "NO", "CLANG_ENABLE_MODULES": "YES", "IPHONEOS_DEPLOYMENT_TARGET": "15.0",
+common = {"ALWAYS_SEARCH_USER_PATHS": "NO", "CLANG_ENABLE_MODULES": "YES", "IPHONEOS_DEPLOYMENT_TARGET": os.environ.get("HUB_IOS_MIN", "16.0"),
           "SDKROOT": "iphoneos", "SWIFT_VERSION": "5.0", "TARGETED_DEVICE_FAMILY": '"1,2"'}
 proj_cfg = {
     "Debug": dict(common, DEBUG_INFORMATION_FORMAT="dwarf", ONLY_ACTIVE_ARCH="YES", SWIFT_OPTIMIZATION_LEVEL='"-Onone"',
