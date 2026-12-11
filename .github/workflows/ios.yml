@@ -18,12 +18,12 @@ on:
       runner:
         description: "実行機 (混んで いて 割り当てられない ときに 替える)"
         type: choice
-        options: [macos-latest, macos-26, macos-15, macos-15-intel, ubuntu-latest]
-        default: macos-latest
+        options: [macos-15-intel, macos-latest, macos-26, macos-15]
+        default: macos-15-intel
 
 jobs:
   build:
-    runs-on: ${{ inputs.runner || 'macos-latest' }}
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
