@@ -1,0 +1,65 @@
+# App Store 用の スクリーンショットを シミュレーターで 撮る (iPhone 6.9 インチ / iPad 13 インチ)
+# 「Actions > screens > Run workflow」で 動かし、成果物 screens.zip を 取る
+name: screens
+
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "撮る ページ (空白 区切り)"
+        default: "/ /run/re8_invader /run/re8_shooter /run/re8_reversi /editor.html"
+
+jobs:
+  shots:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: いちばん 新しい Xcode を 使う
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$X"; xcodebuild -version
+
+      - name: シミュレーター用に ビルド
+        run: |
+          python3 scripts/gen_xcodeproj.py
+          xcodebuild -project EightBitHub.xcodeproj -scheme EightBitHub -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO build
+
+      - name: 撮る
+        env:
+          PAGES: ${{ inputs.pages }}
+        run: |
+          set -x
+          APP=$(ls -d build/DerivedData/Build/Products/Debug-iphonesimulator/EightBitHub.app)
+          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS' and x['isAvailable']];print(r[-1]['identifier'])")
+          TYPES=$(xcrun simctl list devicetypes -j | python3 -c "
+          import json,sys
+          t=[x['identifier'] for x in json.load(sys.stdin)['devicetypes']]
+          ph=[x for x in t if 'Pro-Max' in x]; pa=[x for x in t if 'iPad-Pro-13' in x]
+          print(ph[-1], pa[-1])")
+          mkdir -p shots
+          n=0
+          for T in $TYPES; do
+            n=$((n+1)); D=$(xcrun simctl create "shot$n" "$T" "$RT")
+            xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b
+            xcrun simctl status_bar "$D" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+            xcrun simctl install "$D" "$APP"
+            i=0
+            for P in $PAGES; do
+              i=$((i+1))
+              xcrun simctl terminate "$D" net.satoru.8bithub || true
+              SIMCTL_CHILD_HUB_START="$P" xcrun simctl launch "$D" net.satoru.8bithub -AppleLanguages "(ja)" -AppleLocale ja_JP
+              sleep 15
+              xcrun simctl io "$D" screenshot "shots/$(basename $T)-$i.png"
+            done
+            xcrun simctl shutdown "$D"
+          done
+          ls -la shots
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screens
+          path: shots
