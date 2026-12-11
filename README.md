@@ -4,4 +4,4 @@
 
 - `scripts/mirror_site.py` … サイトを `EightBitHub/Site/` へ 写す (ほかの 人の ROM は 入れない)
 - `scripts/build_sim.sh` … シミュレータ用 ビルド (`scripts/gen_xcodeproj.py` で プロジェクトを 作る)
-- `codemagic.yaml` … タグ `ios-*` で Codemagic が ビルドして TestFlight へ
+- `.github/workflows/ios.yml` … push で 確かめビルド、タグ `ios-*` か 手動 (upload) で TestFlight へ
