@@ -8,7 +8,7 @@
 自作の ゲーム (list.json の own/ の ROM と サムネイル)。
 ほかの 人の ROM (more/ ja/ など) と 投稿の API は 写さない (アプリが その とき ネットから 読む)。
 """
-import json, os, re, sys, urllib.request, urllib.parse
+import json, os, re, sys, time, urllib.request, urllib.parse
 
 BASE = "https://8bit-hub.satoru.net/"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,6 +17,8 @@ PAGES = ["index.html", "editor.html", "credits.html"]
 UA = {"User-Agent": "8bithub-ios-mirror"}
 
 def get(path):
+    if "?" not in path and path.endswith((".js", ".css", ".html", ".json")):
+        path += "?nocache=" + str(int(time.time()))   # ?v= が ない ものも キャッシュを さける
     req = urllib.request.Request(BASE + path, headers=UA)
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read()
@@ -39,6 +41,7 @@ def patch(path, data):
     return data
 
 def save(path, data):
+    path = path.split("?")[0]
     data = patch(path, data)
     p = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -51,9 +54,9 @@ def local_refs(html):
         u = m.group(1)
         if u.startswith(("http:", "https:", "#", "mailto:", "data:", "javascript:")) or "' +" in u:
             continue
-        u = u.split("#")[0].split("?")[0].lstrip("/")
-        if u and "." in os.path.basename(u):
-            out.add(u)
+        u = u.split("#")[0].lstrip("/")
+        if u and "." in os.path.basename(u.split("?")[0]):
+            out.add(u)   # ?v= は 残す (Cloudflare の 古い キャッシュを さける)。しまう ときに 外す
     return out
 
 def main():
@@ -69,12 +72,12 @@ def main():
             print("skip", p, e, file=sys.stderr)
             continue
         save(p, data)
-        if p.endswith((".html", ".css")):
+        if p.split("?")[0].endswith((".html", ".css")):
             text = data.decode("utf-8", "replace")
             for r in local_refs(text):
                 if r not in done:
                     todo.append(r)
-            if p.endswith(".css"):
+            if p.split("?")[0].endswith(".css"):
                 for m in re.finditer(r'url\(["\']?([^"\')]+)', text):
                     u = m.group(1).split("?")[0].lstrip("/")
                     if not u.startswith(("data:", "http")):

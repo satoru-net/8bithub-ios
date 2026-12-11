@@ -110,7 +110,7 @@ html.fc.th-dk.dk #favb[aria-pressed=true] { background: var(--sel) !important; c
 html.fc.th-dk.dk #games button.cur, html.fc.th-dk.dk #ugames button.cur, html.fc.th-dk.dk #gfav button.cur, html.fc.th-dk.dk #kgames button.cur { outline: none !important; }
 html.fc.th-dk.dk #games button.cur::before, html.fc.th-dk.dk #ugames button.cur::before, html.fc.th-dk.dk #gfav button.cur::before, html.fc.th-dk.dk #kgames button.cur::before { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--acc2), 0 6px 16px #000a !important; }
 html.fc.th-dk.dk #games button.cur > span, html.fc.th-dk.dk #ugames button.cur > span, html.fc.th-dk.dk #gfav button.cur > span { color: var(--ink) !important; }
-html.fc.th-dk.dk #games button > span, html.fc.th-dk.dk #gfav button > span { color: var(--ink2); }
+html.fc.th-dk.dk #games button > span, html.fc.th-dk.dk #gfav button > span, html.fc.th-dk.dk #ugames button > span .ut { color: var(--ink2); }
 @media (min-width: 960px) {
   html.fc.th-dk.dk #gfav.gl { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px 18px; }
   html.fc.th-dk.dk #gfav.fscroll > *, html.fc.th-dk.dk #gfav.fscroll.ffit > * { flex: 0 0 150px; }
@@ -213,3 +213,16 @@ html.fc.th-dk.dk.lab-full .wrap { left: 0 !important; right: 0 !important; top: 
 html.fc.th-dk.dk #learn a.lbtn { background: var(--acc); color: var(--accink); border-radius: 10px; box-shadow: none; transition: background .15s; }
 html.fc.th-dk.dk #learn a.lbtn:hover { background: var(--acc2); }
 html.fc.th-dk.dk #gqw:focus-within { outline-color: var(--acc); }   /* 検索窓の わくも オレンジ (2026-12-11) */
+/* プレイした ゲーム・お気に入りの カードは 題名だけ (ソース公開・作者・AI の しるしは 出さない。2026-12-11) */
+#gfav button .oss, #gfav button .by, #gfav button .stk { display: none !important; }
+/* カードの リボンは「AI」だけ。日本語版と 同じ 左上に 出す (右上は ジャンルの しるしと かさなる ため) */
+:is(#ugames, #kgames, #gfav) button .aib { display: block !important; position: absolute; z-index: 3; top: 2px; left: -4px; right: auto; padding: 0 5px; border-radius: 3px; background: #3b5fc0; color: #fff; font-size: 9px; font-style: normal; font-weight: 700; line-height: 1.4; box-shadow: 0 1px 2px #0008; }
+/* みんなの ゲームは 上の 一覧と 同じ 格子 (#games の 中、index.html の 終わりの script) */
+#games > #ugames.inmain { display: contents !important; margin: 0 !important; }
+/* 新着順: サイトの ゲームと みんなの ゲームを まぜて 1 つの 新しい 順 (見出しは 出さない) */
+#games.bynew > button, #games.bynew > #ugames > button { order: var(--no, 0); }
+#games.bynew > .gsec:not(#gfavw):not(:has(#gfav)) { display: none !important; }
+
+/* アプリ (iPhone): <html class="in-app">。初版は ログイン なし: ログイン・投稿・AI と つなぐ (MCP キー) を 出さない。★ は 端末の 中だけ (2026-12-11) */
+html.in-app #acct .who, html.in-app #umenu, html.in-app #postbtn, html.in-app .upost, html.in-app .upost2, html.in-app .upost3, html.in-app .knote,
+html.in-app #learn [role="tab"][data-p="ai"], html.in-app #learn .lpane[data-p="ai"], html.in-app #pdlg { display: none !important; }

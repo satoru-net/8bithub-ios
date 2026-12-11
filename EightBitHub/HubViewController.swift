@@ -57,7 +57,10 @@ final class HubViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
       for (const k of ['log', 'warn', 'error']) { const o = console[k]; console[k] = function () { send(k, arguments); return o.apply(console, arguments); }; }
       addEventListener('error', e => send('onerror', [e.message, e.filename, e.lineno]));
       addEventListener('unhandledrejection', e => send('reject', [e.reason]));
-      addEventListener('load', () => send('load', [location.href, document.title, document.body ? document.body.innerText.length : -1])); })();
+      addEventListener('load', () => { send('load', [location.href, document.title, document.body ? document.body.innerText.length : -1]);
+        setTimeout(() => { const t = document.body.innerText, m = (t.match(/.{0,12}(NES|Famicom|ファミコン|任天堂|Nintendo).{0,12}/gi) || []).filter(x => !/[a-z]nes/i.test(x) || /NES/.test(x));
+          const vis = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent !== null).length;
+          send('probe', ['words=' + m.length, m.slice(0, 5).join('|'), 'login=' + vis('#acct .who'), 'post=' + vis('#postbtn'), 'inapp=' + document.documentElement.classList.contains('in-app')]); }, 4000); }); })();
     """
     #endif
 

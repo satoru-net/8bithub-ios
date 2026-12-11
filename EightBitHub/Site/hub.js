@@ -60,19 +60,19 @@
   const pl = document.getElementById('playlist'); pl.appendChild(up);   // みんなの ゲームは 一覧の いちばん 下 (2026-12-10 持ち主の 指示)
   up.querySelector('.upost').onclick = e => { e.preventDefault(); tab('make', true); };
   const colorOf = s => { let n = 0; for (const ch of s) n = (n * 31 + ch.charCodeAt(0)) >>> 0; return COLS[n % COLS.length]; };
-  const card = p => { const b = document.createElement('button'); b.type = 'button'; b.dataset.slug = p.id; b.dataset.g = G5[p.genre] ?? p.genre; b.style.setProperty('--c', colorOf(p.id));
+  const card = p => { const b = document.createElement('button'); b.type = 'button'; b.dataset.slug = p.id; b.dataset.t = p.pubat || p.created || 0; b.dataset.g = G5[p.genre] ?? p.genre; b.style.setProperty('--c', colorOf(p.id));
     b.innerHTML = `<img src="/uthumb/${ea(p.id)}.png?v=${p.thumb}" alt="" loading="lazy" width="256" height="240"><span><b class="ut"></b>` +
-      (p.source_public ? `<i class="oss" title="${ea(tt('ソース公開'))} ${ea(LIC[p.license] || '')}"><span>ソース公開</span> ${ea(LIC[p.license] || '')}</i>` : '') +
+      /* ソース公開・ライセンスの リボンは 出さない (説明に 書く。2026-12-11) */
       `<em class="by">${avatar(p.name, 12, p.icon)}<span class="bn"></span></em></span><i class="gi" aria-hidden="true"></i>` +
-      (p.ai ? `<i class="aib" title="${ea(tt('AI が 作りました') + ': ' + p.ai)}">🤖 AI</i>` : '') + (p.listed === 0 ? '<i class="stk"><span>非公開</span></i>' : p.listed === 2 ? '<i class="stk lim"><span>限定公開</span></i>' : '');
-    if (p.ai) b.dataset.ai = '1'; if (p.listed === 0) b.dataset.stock = '1'; if (p.listed === 2) b.dataset.lim = '1';
-    b.querySelector('.ut').textContent = p.title; b.querySelector('.bn').textContent = p.name ? (p.display || p.name) : tt(p.display || '名無し'); return b; };
+      (p.ai ? `<i class="aib" title="${ea(tt('AI が 作りました') + ': ' + p.ai)}">AI</i>` : '') + (p.listed === 0 ? '<i class="stk"><span>非公開</span></i>' : p.listed === 2 ? '<i class="stk lim"><span>限定公開</span></i>' : '');
+    if (p.ai) { b.dataset.ai = '1'; const w = p.ai.toLowerCase().split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/).filter(Boolean); b.dataset.tags = ['#ai', ...w.map(x => '#' + x), w.length > 1 ? '#' + w.join('') : ''].join(' '); }   /* #AI #muse で さがせる (2026-12-11) */ if (p.listed === 0) b.dataset.stock = '1'; if (p.listed === 2) b.dataset.lim = '1';
+    b.querySelector('.ut').textContent = p.title; b.querySelector('.bn').textContent = p.name ? (p.display || p.name) : p.ai ? p.ai : tt(p.display || '名無し'); return b; };   /* AI の 作品は AI の 名前 (名無し に しない) */
   // しぼりこみ: all すべて・human 人・ai AI・pub 公開・stock ストック (自分の ページだけ)
   let ufilt = 'all';
   function drawFilt() { const f = document.getElementById('ufilt'), mine = !!(listUser && H.me && H.me.name === listUser);
-    const items = [['all', 'すべて'], ['human', '👤 人の 作品'], ['ai', '🤖 AI の 作品']].concat(mine ? [['pub', '公開'], ['lim', '限定公開'], ['stock', '非公開']] : []);
+    const items = mine ? [['all', 'すべて'], ['pub', '公開'], ['lim', '限定公開'], ['stock', '非公開']] : [];   /* 人と AI で 分けない (2026-12-11) */
     f.innerHTML = items.map(([k, t]) => `<button type="button" role="tab" data-f="${k}" aria-selected="${k === ufilt}"><span>${ea(tt(t))}</span></button>`).join('');
-    f.hidden = !H.list.length; applyFilt(); }
+    f.hidden = !H.list.length || !items.length; if (!items.some(x => x[0] === ufilt)) ufilt = 'all'; applyFilt(); }
   function applyFilt() { document.querySelectorAll('#ugames button[data-slug]').forEach(b => { const ai = 'ai' in b.dataset, st = 'stock' in b.dataset;
       const lm = 'lim' in b.dataset;
       b.classList.toggle('fout', ufilt === 'human' ? ai : ufilt === 'ai' ? !ai : ufilt === 'pub' ? (st || lm) : ufilt === 'lim' ? !lm : ufilt === 'stock' ? !st : false); }); }
@@ -95,7 +95,7 @@
   const mark = id => document.querySelectorAll('#ugames button').forEach(x => x.classList.toggle('cur', x.dataset.slug === id));
   document.getElementById('ugames').onclick = e => { const b = e.target.closest('button[data-slug]'); if (b) pickPost(b.dataset.slug, b).then(() => LAB.toTop && LAB.toTop()); };
   // 公開ゲームを えらんだら、こちらの 印は 消す
-  document.getElementById('games').addEventListener('click', () => { H.cur = null; mark(null); }, true);
+  document.getElementById('games').addEventListener('click', e => { if (e.target.closest('#ugames')) return; H.cur = null; mark(null); }, true);   /* #ugames は #games の 中に 入る (2026-12-11) */
   document.getElementById('menu').addEventListener('click', () => { H.cur = null; mark(null); }, true);
 
   // ───── 名無しの AI ストック (ログイン なし: Cookie の API キー) ─────
@@ -105,7 +105,7 @@
     if (H.me || listUser) { kbox.hidden = true; return null; }
     const d = await api({ a: 'keyposts' }); if (d.error) return null;
     kbox.innerHTML = '<h2 class="gh">🤖 <span>AI の ストック (この ブラウザ)</span> <small></small></h2>' +
-      '<p class="s"><span>名無しの 作品です。遊んで「公開する」か「削除」を えらべます。ログイン すると あなたの 作品に なって ずっと のこります。</span> <a class="kl"><span>ログイン / 登録</span></a></p><div id="kgames" class="gl"></div>';
+      '<p class="s"><span>AI が 作った 作品です (まだ だれの ものでも ありません)。遊んで「公開する」か「削除」を えらべます。ログイン すると あなたの 作品に なって ずっと のこります。</span> <a class="kl"><span>ログイン / 登録</span></a></p><div id="kgames" class="gl"></div>';
     kbox.querySelector('small').textContent = '(' + d.posts.length + ')'; kbox.querySelector('.kl').href = loginUrl('/');
     const gl = kbox.querySelector('.gl'); d.posts.forEach(p => gl.appendChild(card(p)));
     gl.onclick = e => { const b = e.target.closest('button[data-slug]'); if (b) pickPost(b.dataset.slug, b).then(() => LAB.toTop && LAB.toTop()); };
@@ -180,14 +180,14 @@
     const by = p.name ? `<a class="uby" href="/u/${ea(p.name)}">${avatar(p.name, 16, p.icon)}<span class="bn"></span></a>` : '<span class="uby"><span class="bn"></span></span>';
     const kmine = p.mine && p.unbound;   // この ブラウザの 匿名の 作品 (API キーで 持って いる)
     box.innerHTML = '<h3 class="uh"></h3><p class="ua"></p>' +
-      `<p class="s"><span class="ln"><span>作者:</span> ${by}</span>` + (p.ai ? '<span class="ln aiw">🤖 <span>AI が 作りました:</span> <b class="ain"></b></span>' : '') +
+      `<p class="s"><span class="ln"><span>作者:</span> ${by}</span>` + (p.ai ? '<span class="ln aiw">🤖 <span>AI が 作りました:</span> <b class="ain"></b></span><span class="ln"><span>タグ:</span> ' + ['AI', ...p.ai.split(/[^A-Za-z0-9\u3040-\u30ff\u4e00-\u9fff]+/).filter(Boolean)].map(t => `<a href="/search?q=${encodeURIComponent('#' + t)}">#${ea(t)}</a>`).join(' ') + '</span>' : '') +
       (p.mine ? `<span class="ln"><span>見える 人:</span> <b><span>${VIS[p.listed]}</span></b></span>` : '') +
       (p.from ? (p.from.deleted ? '<span class="ln"><span>元の 作品:</span> <span>(消されました)</span></span>' : `<span class="ln"><span>元の 作品:</span> <a href="/p/${ea(p.from.id)}" class="ufrom"></a> <small>@${ea(p.from.name)}</small></span>`) : '') +
       (p.source_public ? `<span class="ln"><span>ライセンス:</span> <a href="${LICURL[p.license] || '#'}" target="_blank" rel="noopener noreferrer">${ea(lic)}</a></span>` : '<span class="ln"><span>ソースは 非公開です (ROM だけ 遊べます)</span></span>') + '</p>' +
       '<div class="uact"></div><pre class="usrc" hidden></pre>' +
       (p.kids && p.kids.length ? '<p class="s ukids"><span>この 作品を 改造した ゲーム:</span> ' + p.kids.map(k => `<a href="/p/${ea(k.id)}"></a>`).join(' · ') + '</p>' : '');
     box.querySelector('.uh').textContent = p.title; box.querySelector('.ua').textContent = p.about || '';
-    box.querySelector('.ua').hidden = !p.about; box.querySelectorAll('.ln b > span').forEach(x => { if (p.mine && x.textContent === VIS[p.listed]) x.textContent = tt(VIS[p.listed]); }); box.querySelector('.bn').textContent = p.name ? (p.display || p.name) + ' @' + p.name : tt(p.display || '名無し');
+    box.querySelector('.ua').hidden = !p.about; box.querySelectorAll('.ln b > span').forEach(x => { if (p.mine && x.textContent === VIS[p.listed]) x.textContent = tt(VIS[p.listed]); }); box.querySelector('.bn').textContent = p.name ? (p.display || p.name) + ' @' + p.name : p.ai ? p.ai : tt(p.display || '名無し');
     if (p.ai) box.querySelector('.ain').textContent = p.ai;
     if (p.from && !p.from.deleted) box.querySelector('.ufrom').textContent = p.from.title;
     if (p.kids) box.querySelectorAll('.ukids a').forEach((a, i) => { a.textContent = p.kids[i].title; });
@@ -197,14 +197,14 @@
       [[1, '公開'], [2, '限定公開'], [0, '非公開']].forEach(([v, t]) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<span></span>'; b.firstChild.textContent = tt(t);
         b.setAttribute('aria-pressed', String(p.listed === v)); if (p.listed === v) b.className = 'on';
         b.onclick = async () => { if (p.listed === v) return;
-          if (v === 1 && !confirm(tt(kmine ? '名無しで 公開します。30 日で ★3 か 50 人の プレイに とどかないと 消えます。よろしいですか?' : 'だれでも 遊べる ように 公開します。よろしいですか?'))) return;
+          if (v === 1 && !confirm(tt(kmine ? 'AI の 名前で 公開します。30 日で ★3 か 50 人の プレイに とどかないと 消えます。よろしいですか?' : 'だれでも 遊べる ように 公開します。よろしいですか?'))) return;
           b.disabled = true; const d = kmine ? await api({ a: 'keypub' }, { id: p.id, listed: String(v) }) : await api({ a: 'update' }, { id: p.id, listed: v }); b.disabled = false; if (d.error) return alert(tt(d.error));
           if (v === 2) { try { await navigator.clipboard.writeText(location.origin + '/p/' + p.id); alert(tt('限定公開に しました。URL を コピーしました')); } catch (_) {} } location.reload(); };
         vb.appendChild(b); });
       // 会員: 名前を 出す / かくす
       if (!kmine) { const nb = btn(p.hidden_name ? '名前を 出す' : '名前を かくす (名無し)', async () => { nb.disabled = true; const d = await api({ a: 'update' }, { id: p.id, anon: p.hidden_name ? '0' : '1' }); nb.disabled = false; if (d.error) return alert(tt(d.error)); location.reload(); }); }
       // 匿名: ログインで ずっと のこす
-      if (kmine) { const n = document.createElement('p'); n.className = 's knote'; n.innerHTML = '<span>名無しの 作品です (この ブラウザだけ)。ログイン すると あなたの 作品に なって ずっと のこります。</span> '; const a = document.createElement('a'); a.href = loginUrl('/p/' + p.id); a.innerHTML = '<span>ログイン / 登録</span>'; n.appendChild(a); act.before(n); } }
+      if (kmine) { const n = document.createElement('p'); n.className = 's knote'; n.innerHTML = '<span>AI が 作った 作品です (この ブラウザだけ)。ログイン すると あなたの 作品に なって ずっと のこります。</span> '; const a = document.createElement('a'); a.href = loginUrl('/p/' + p.id); a.innerHTML = '<span>ログイン / 登録</span>'; n.appendChild(a); act.before(n); } }
     if (p.project) { const a = document.createElement('a'); a.className = 'ubtn'; a.href = '/editor.html#p=' + p.id; a.innerHTML = '<span>🎨 エディタで ひらく</span>'; act.appendChild(a); }
     if (p.code !== undefined && (p.source_public || p.mine)) {
       if (window.qsrc) qsrc(p.code, p.mine ? { open: c => openEditor(Object.assign({}, p, { code: c }), 'edit'), openLabel: '作る で 開いて 編集' } : p.source_public ? { open: c => openEditor(Object.assign({}, p, { code: c }), 'remix'), openLabel: '作る で 開いて 改造' } : {});
@@ -219,9 +219,9 @@
   };
   const showTitle = p => { const g = document.getElementById('gtitle'), pp = document.querySelector('#player > p'); if (!g) return;
     g.querySelector('h2').textContent = p.title;
-    g.querySelector('.gm').innerHTML = `<span class="gg"></span><span class="ub">${avatar(p.name, 14, p.icon)} <span class="bn"></span></span>` + (p.source_public ? `<span class="oss"><span>ソース公開</span> ${ea(LIC[p.license] || '')}</span>` : '') +
-      (p.ai ? ' <span class="aib">🤖 AI</span>' : '') + (p.listed === 0 ? ' <span class="stk"><span>非公開</span></span>' : p.listed === 2 ? ' <span class="stk lim"><span>限定公開</span></span>' : '');
-    g.querySelector('.gg').textContent = tt(GEN[p.genre] || ''); g.querySelector('.bn').textContent = p.name ? (p.display || p.name) : tt(p.display || '名無し');
+    // 題の 下は ジャンルだけ。作者・AI・ライセンス・公開の 状態は 下の 説明に 書く (2026-12-11)
+    g.querySelector('.gm').innerHTML = '<span class="gg"></span>';
+    g.querySelector('.gg').textContent = tt(GEN[p.genre] || '');
     g.hidden = false; if (pp) pp.hidden = true; };
   async function pickPost(id, b, fly = true) {
     const playing = !!(LAB.started && nes);
@@ -383,8 +383,8 @@
     markFavs(); markHist(); }
   { const gt = document.getElementById('gtitle'); if (gt) new MutationObserver(() => { drawStar(); if (window.h8favSec) h8favSec(); }).observe(gt, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); }
   // ───── プレイ履歴 (この 端末だけ、新しい 順に 100 本) ─────
-  const HKEY = 'h8-hist', hist = () => { try { return JSON.parse(localStorage.getItem(HKEY) || '[]'); } catch (_) { return []; } };
-  const played = k => { if (!k) return; const a = [k, ...hist().filter(x => x !== k)].slice(0, 100); try { localStorage.setItem(HKEY, JSON.stringify(a)); } catch (_) {} markHist(); };
+  const HKEY = 'h8-hist', hist = () => { try { return JSON.parse(localStorage.getItem(HKEY) || '[]').slice(0, 99); } catch (_) { return []; } };   /* 数は 2 けたまで (99 本。2026-12-11) */
+  const played = k => { if (!k) return; const a = [k, ...hist().filter(x => x !== k)].slice(0, 99); try { localStorage.setItem(HKEY, JSON.stringify(a)); } catch (_) {} markHist(); };
   function markHist() { const a = hist(); document.querySelectorAll('#games > button, #ugames button').forEach(b => { const i = a.indexOf(favKey(b)); if (i >= 0) { b.dataset.hist = '1'; b.style.setProperty('--ho', String(i - 1000)); } else { delete b.dataset.hist; b.style.removeProperty('--ho'); } });
     if (typeof countTabs === 'function') { countTabs(); if (curGenre === 'hist') showGenre('hist'); } if (window.h8favSec) h8favSec(); }
   if (typeof window.pickGame === 'function') { const pg = window.pickGame; window.pickGame = function (b, ...r) { played(favKey(b)); return pg.call(this, b, ...r); }; }

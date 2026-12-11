@@ -65,3 +65,30 @@
   // confirm も 英語に
   const c0 = window.confirm.bind(window); window.confirm = m => c0(T(m));
 })();
+
+// アプリ (iPhone): <html class="in-app"> の とき、任天堂の 名前 (NES・ファミコン など) を 画面に 出さない。サイトでは 何も しない (2026-12-11)
+// 後読み (?<=) は 使わない (iOS 16.3 以前で 止まる)
+(() => {
+  const H = document.documentElement; if (!H.classList.contains('in-app')) return;
+  const R = [
+    [/Famicom Disk System/g, 'Disk System'], [/Famicom|FAMICOM/g, ''],
+    [/ファミコン\s*本体の/g, '本体の'], [/ファミコンの/g, '本体の'], [/ファミコン/g, ''],
+    [/the 3 NES voices/g, 'the 3 built-in voices'], [/of the NES itself/g, 'of the console itself'],
+    [/JezNES/g, 'Jez'], [/NESert Golfing/g, 'Golfing'], [/NESMaze/g, 'Maze'], [/NESnake/g, 'Snake'], [/openNES[ -]?/g, ''],
+    [/NES(?=[迷へ])/g, ''], [/オープンネス\s*/g, ''], [/ジェズネス/g, 'ジェズ'], [/\s*ネス(?=[)）])/g, ''],
+    [/[ -]NES\b/g, ''], [/\bNES[ -]/g, ''], [/\bNES\b/g, 'RE-8'],
+    [/任天堂|ニンテンドー|Nintendo/g, ''],
+  ];
+  const Q = /NES|Famicom|FAMICOM|ファミコン|任天堂|ニンテンドー|Nintendo|ネス/;
+  const fix = s => { if (!s || !Q.test(s)) return s; for (const [a, b] of R) s = s.replace(a, b); return s; };
+  const SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, CODE: 1, PRE: 1 }, ATTR = ['title', 'alt', 'aria-label', 'placeholder', 'data-en'];
+  const txt = n => { const p = n.parentNode; if (p && SKIP[p.nodeName]) return; const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; };
+  const att = e => { for (const a of ATTR) { const o = e.getAttribute(a); if (o) { const v = fix(o); if (v !== o) e.setAttribute(a, v); } } };
+  const walk = r => { if (r.nodeType === 3) return txt(r); if (r.nodeType !== 1 || SKIP[r.nodeName]) return; att(r);
+    const w = document.createTreeWalker(r, 5); let n; while ((n = w.nextNode())) n.nodeType === 3 ? txt(n) : att(n); };
+  const ttl = () => { const v = fix(document.title); if (v !== document.title) document.title = v; };
+  walk(document.body || H); ttl();
+  new MutationObserver(ms => { for (const m of ms) {
+    if (m.type === 'childList') m.addedNodes.forEach(walk); else if (m.type === 'characterData') txt(m.target); else att(m.target);
+  } ttl(); }).observe(H, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR });
+})();
