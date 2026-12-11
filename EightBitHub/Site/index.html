@@ -640,7 +640,7 @@ while (true) {
 </div><div class="ft-btm"><ul><li data-en="Each game is copyright of its author.">各ゲームの 著作権は、それぞれの ゲームの 作者に あります</li><li data-en="No programs, graphics or sound from console makers are included.">ゲーム機メーカーの プログラム・絵・音は 入って いません</li><li data-en="Emulator, voices, Live2D and fonts: &lt;a href=&quot;/credits.html&quot;&gt;Credits&lt;/a&gt;">エミュレータ・声・Live2D・字形: <a href="/credits.html">クレジット</a></li><li>© 2026 <a href="https://satoru.net/">satoru.net</a></li></ul></div></footer>
 <div id="sharem" role="menu" hidden><button type="button" data-sh="url">🔗 URL をコピー</button><button type="button" data-sh="x">𝕏 X (Twitter) に投稿</button><button type="button" data-sh="shotx">𝕏 スクショつきで X に投稿</button><button type="button" data-sh="shot">📷 スクショを撮る</button><button type="button" data-sh="copy">📋 画像を コピー</button></div><div id="menu" hidden><button data-rom="*" id="toprog" hidden>プログラムに もどる</button><div id="byinfo" hidden></div><button id="manb" type="button" hidden>説明書 (ゲームの 詳細)</button><a id="bugb" href="#" target="_blank" rel="noopener noreferrer" hidden>不具合報告 ↗</a><a id="siteb" href="#" target="_blank" rel="noopener noreferrer" hidden>作者の サイト ↗</a><a id="srcb" href="#" target="_blank" rel="noopener noreferrer" hidden>元の ソース ↗</a><div class="mh">画面</div><button id="shotb" type="button" hidden>📷 スクリーンショット</button><button id="scrb" type="button" aria-pressed="false">画面を 大きく (枠なし) に する</button><div class="mh mh2">音</div><button id="sndb" type="button" aria-pressed="false">♪ 音: レトロ</button><div class="mh">ROM</div><button data-rom="">カセットの 絵を 開く…</button><button data-rom="~cart">いまの ROM を カセットの 絵で 保存</button><button id="rstb" type="button" hidden>↺ リセット</button></div>
 <script src="en.js?v=d164af8f"></script>
-<script src="lang.js?v=0f4a1275"></script>
+<script src="lang.js?v=b7a00eeb"></script>
 <script src="acorn.js?v=ab4da577"></script>
 <script src="jsnes.min.js?v=9fe49cf9"></script>
 <script src="font8.js?v=ba1bb1a4"></script>
@@ -785,7 +785,7 @@ function start(code) {
   showErr('');
   window.re8runs = (window.re8runs || 0) + 1; runRom(r.rom, 'プログラム ' + r.code + ' バイト', true);
 }
-const RV = '999004';   // ROM の 読み直し用の 番号 (bust.sh が 書きかえる)
+const RV = '999660';   // ROM の 読み直し用の 番号 (bust.sh が 書きかえる)
 let curRom = null, lastRom = null, lastLabel = '';
 // 画面の 上下 8 ドットを かくす (NES の 仕様: 昔の テレビでは 見えない ところ。JSNES も そこは 黒で ぬる)。ぜんぶの ゲームで かくす。出したい ゲームだけ 説明書に ovs: 0
 // スマホを 横に したら、遊んで いる ときは 自動で 全画面 (横向きの 配置) に する。縦に もどしたら もとに もどす
