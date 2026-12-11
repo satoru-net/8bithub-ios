@@ -59,8 +59,11 @@ jobs:
           KEY="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
           printf '%s\n' "$ASC_KEY_P8" > "$KEY"
           AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          # アーカイブは 署名なしで 作り、書き出しで Apple の クラウド署名に まかせる
+          # (ここで 署名すると 実行機ごとに 開発用 証明書が 作られ、上限 (10 枚) に 達する)
           xcodebuild -project EightBitHub.xcodeproj -scheme EightBitHub -configuration Release \
-            -destination 'generic/platform=iOS' -archivePath build/EightBitHub.xcarchive "${AUTH[@]}" archive
+            -destination 'generic/platform=iOS' -archivePath build/EightBitHub.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" archive
           cat > build/ExportOptions.plist <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
