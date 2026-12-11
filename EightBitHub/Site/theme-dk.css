@@ -1,0 +1,215 @@
+/* 8BIT-HUB の ふだんの 見た目 (2026-12-11 から): あたたかい 黒 × オレンジ 1 色、実用重視。
+   色の ほとんどは themes.css の th-dk (gen_themes.py が theme-fc.css から 作る)。ここは 形と、目立たせる 所だけ。
+   PC (960px から): 左に メニューを 固定。スマホ: 上に ロゴ、下に タブ。カセットと ささる 演出は 今の まま */
+html.fc.th-dk.dk { --bg: #1f1e1c; --side: #191817; --panel: #262523; --panel2: #2d2c29; --line: #3a3935; --ink: #ecebe7; --ink2: #a9a59d; --ink3: #77736c; --acc: #d9825b; --acc2: #e9a07f; --accink: #1b120d; }
+html.fc.th-dk.dk body { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+/* ---- 上 / 左の メニュー ---- */
+html.fc.th-dk.dk .mast { background: var(--side) !important; border: 0 !important; box-shadow: none !important; }
+html.fc.th-dk.dk .logo { font: 700 17px/1 ui-monospace, Menlo, Consolas, monospace !important; letter-spacing: .03em; }
+html.fc.th-dk.dk .logo a.home { display: block; position: relative; padding-left: 29px; color: var(--ink) !important; }
+html.fc.th-dk.dk .logo a.home::before { content: ""; position: absolute; left: 0; top: -2px; width: 20px; height: 20px; image-rendering: pixelated;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='5' fill='%23ecebe7'/%3E%3Crect x='4' y='0' width='1' height='5' fill='%23ecebe7'/%3E%3Crect x='1' y='2' width='3' height='1' fill='%23d9825b'/%3E%3Crect x='2' y='0' width='1' height='1' fill='%2377736c'/%3E%3Crect x='2' y='4' width='1' height='1' fill='%2377736c'/%3E%3C/svg%3E") center / contain no-repeat; }
+html.fc.th-dk.dk .logo b { color: var(--ink) !important; background: none !important; }
+html.fc.th-dk.dk .logo small { flex-basis: 100%; font: 500 11px/1.4 system-ui, sans-serif !important; letter-spacing: 0; color: var(--ink3) !important; margin: 4px 0 0 !important; }
+html.fc.th-dk.dk .mast nav > a, html.fc.th-dk.dk .mast nav > a:not(.post) { background: none !important; border: 0 !important; box-shadow: none !important; color: var(--ink2) !important; border-radius: 8px; font-weight: 600; }
+html.fc.th-dk.dk .mast nav > a:hover, html.fc.th-dk.dk .mast nav > a:not(.post):hover { background: var(--panel) !important; color: var(--ink) !important; }
+html.fc.th-dk.dk .mast nav > a[aria-current], html.fc.th-dk.dk .mast nav > a:not(.post)[aria-current] { background: var(--panel2) !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px var(--line) !important; }
+html.fc.th-dk.dk .mast nav > a.post { color: var(--acc2) !important; }
+html.fc.th-dk.dk .mast nav > a.post[aria-current] { color: var(--acc2) !important; }
+html.fc.th-dk.dk #acct .who { background: var(--panel2) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; }
+html.fc.th-dk.dk #langb { background: var(--panel2) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; box-shadow: none !important; }
+html.fc.th-dk.dk #acct a.login, html.fc.th-dk.dk #acct .login { background: var(--acc) !important; color: var(--accink) !important; border: 0 !important; box-shadow: none !important; }
+
+@media (min-width: 960px) {
+  html.fc.th-dk.dk body { padding-left: 220px; }
+  html.fc.th-dk.dk .mast { position: fixed !important; z-index: 40; left: 0; top: 0; bottom: 0; width: 220px; border-right: 1px solid var(--line) !important; overflow-y: auto; }
+  html.fc.th-dk.dk .mast .in { max-width: none; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 16px 10px; flex-wrap: nowrap; }
+  html.fc.th-dk.dk .logo { padding: 2px 8px 18px; }
+  html.fc.th-dk.dk .mast nav { margin: 0 !important; display: flex !important; flex-direction: column; gap: 2px; width: auto; }
+  html.fc.th-dk.dk .mast nav > a { display: flex !important; justify-content: flex-start !important; gap: 10px; padding: 9px 12px !important; font-size: 14px !important; text-align: left; }
+  html.fc.th-dk.dk .mast nav > a.post { background: none !important; box-shadow: none !important; }
+  html.fc.th-dk.dk .mast #acct { position: fixed; top: auto; left: 0; bottom: 0; right: auto; width: 220px; box-sizing: border-box; padding: 12px 10px; border-top: 1px solid var(--line); background: var(--side); justify-content: space-between; z-index: 41; }
+  html.fc.th-dk.dk .mast { padding-bottom: 64px; }
+  html.fc.th-dk.dk .wrap { max-width: 1180px; padding: 20px 32px 40px; }
+  html.fc.th-dk.dk #games.gl, html.fc.th-dk.dk #ugames.gl { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px 18px; }
+}
+@media (max-width: 959px) {
+  html.fc.th-dk.dk body { padding-bottom: 64px; }
+  html.fc.th-dk.dk .mast .in { max-width: none; padding: 10px 14px; flex-wrap: nowrap; }
+  html.fc.th-dk.dk .logo small { display: none; }
+  html.fc.th-dk.dk .mast nav { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; margin: 0 !important; width: auto !important; display: flex !important; gap: 0 !important; padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); background: #191817f2; border-top: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  html.fc.th-dk.dk .mast nav > a { flex: 1; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px 4px !important; font-size: 11px !important; border-radius: 8px; }
+  html.fc.th-dk.dk .mast nav > a[aria-current], html.fc.th-dk.dk .mast nav > a:not(.post)[aria-current] { background: none !important; box-shadow: none !important; color: var(--ink) !important; }
+  html.fc.th-dk.dk .mast nav > a .pxi { width: 15px; height: 15px; }
+  html.fc.th-dk.dk .mast nav { margin-right: 0 !important; }
+}
+
+/* ---- 目立たせる ボタン (オレンジは ここだけ) ---- */
+html.fc.th-dk.dk #go, html.fc.th-dk.dk #go2, html.fc.th-dk.dk .ed-tool .run { background: var(--acc) !important; color: var(--accink) !important; border-color: var(--acc) !important; box-shadow: none !important; }
+html.fc.th-dk.dk .exacts .try { background: var(--acc) !important; color: var(--accink) !important; box-shadow: none !important; }
+html.fc.th-dk.dk #games button.cur, html.fc.th-dk.dk #ugames button.cur { outline-color: var(--acc) !important; }
+
+/* ---- 見出しは 白、数は 灰色 ---- */
+html.fc.th-dk.dk .gh, html.fc.th-dk.dk .gsec b, html.fc.th-dk.dk #learn h2, html.fc.th-dk.dk #learn h3 { color: var(--ink) !important; }
+html.fc.th-dk.dk .gsec small, html.fc.th-dk.dk .gsec span, html.fc.th-dk.dk .gsec i { color: var(--ink3) !important; }
+html.fc.th-dk.dk .gsec { border-bottom: 1px solid var(--line) !important; }
+html.fc.th-dk.dk .logo b { margin: 0 !important; padding: 0 !important; letter-spacing: inherit; }
+@media (min-width: 960px) {
+  html.fc.th-dk.dk .mast nav > a { width: 100% !important; box-sizing: border-box; min-height: 0 !important; }
+}
+
+/* ---- 遊ぶ 画面 (PC): 左に ゲーム画面、右に 題と 説明書 ---- */
+@media (min-width: 960px) {
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) { position: relative; display: grid; grid-template-columns: minmax(0, 620px) minmax(260px, 1fr); column-gap: 28px; align-items: start; grid-template-rows: auto auto auto auto auto 1fr; padding-top: 70px; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > * { grid-column: 1; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #gtitle { grid-column: 2; grid-row: 1; align-self: start; margin-top: 0; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #howto { grid-column: 2; grid-row: 2 / -1; margin-top: 0; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > .bar { grid-row: 3; margin-top: 10px; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #cv { grid-row: 1 / span 2; margin-top: 8px; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #pad { grid-row: 4; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #err { grid-row: 5; }
+}
+
+/* ---- コントローラー: A・B は 赤を やめて オレンジ。説明書の 絵も 角を 丸く ---- */
+html.fc.th-dk.dk .pad .ab button { background: radial-gradient(circle at 35% 28%, #f0a07c 0%, #d9825b 45%, #a85a38 100%) !important; color: var(--accink) !important; text-shadow: none !important; box-shadow: 0 6px 0 #6e3a22, 0 8px 10px rgba(0,0,0,.55), inset 0 2px 2px rgba(255,255,255,.3), inset 0 -3px 5px rgba(0,0,0,.25) !important; }
+html.fc.th-dk.dk .pad .ab button.on { background: radial-gradient(circle at 40% 35%, #d98a66 0%, #b86a46 50%, #8a4a2c 100%) !important; box-shadow: 0 1px 0 #6e3a22, 0 2px 3px rgba(0,0,0,.5), inset 0 3px 6px rgba(0,0,0,.4) !important; }
+html.fc.th-dk.dk #howto.man .mctl text { fill: var(--ink2) !important; }
+html.fc.th-dk.dk #howto.man .mctl .lb { fill: var(--acc2) !important; }
+html.fc.th-dk.dk #howto.man .mctl circle { fill: var(--acc) !important; stroke: #8a4a2c !important; }
+html.fc.th-dk.dk #howto.man .mctl circle + text { fill: var(--accink) !important; }
+html.fc.th-dk.dk #howto.man .mctl rect[rx="40"] { rx: 70px; ry: 70px; fill: #34322f; stroke: #151413; }
+html.fc.th-dk.dk #howto.man .mctl rect[rx="32"] { rx: 62px; ry: 62px; stroke: #46433f; }
+html.fc.th-dk.dk #howto.man .mctl [stroke="#a8231f"], html.fc.th-dk.dk #howto.man .mctl [stroke="#8c1d1d"] { stroke: var(--acc) !important; }
+@media (max-width: 959px) { html.fc.th-dk.dk .mast #acct { top: 9px; } }
+@media (max-width: 959px) { html.fc.th-dk.dk .mast nav > a.post .pls { font-size: 16px; line-height: 15px; height: 15px; display: block; } }
+@media (min-width: 960px) { html.fc.th-dk.dk .mast nav > a.post .pls { width: 11px; text-align: center; } }
+
+/* ---- 選んで いる 所: オレンジに しない。少し 明るい 灰色 + 白い 字 (2026-12-11) ---- */
+html.fc.th-dk.dk { --sel: #3d3b37; --selring: #55524c; --hov: #2f2e2b; }
+html.fc.th-dk.dk #sec-fav b, html.fc.th-dk.dk #sec-fav .scount { color: var(--ink3) !important; }
+html.fc.th-dk.dk #sec-fav .fsw { border: 1px solid var(--line) !important; background: var(--panel) !important; padding: 2px; gap: 2px; border-radius: 999px; }
+html.fc.th-dk.dk #sec-fav .fsw a { background: transparent !important; color: var(--ink2) !important; border-radius: 999px; padding: 4px 12px; font-weight: 600; }
+html.fc.th-dk.dk #sec-fav .fsw a:hover { background: var(--hov) !important; color: var(--ink) !important; }
+html.fc.th-dk.dk #sec-fav .fsw a[aria-selected=true] { background: var(--sel) !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px var(--selring); }
+html.fc.th-dk.dk #sec-fav .fsw a:focus-visible { outline: 2px solid var(--acc) !important; }
+html.fc.th-dk.dk #gfavw .fmore { background: none !important; color: var(--ink2) !important; border: 1px dashed var(--line) !important; }
+html.fc.th-dk.dk #gfavw .fnone { color: var(--ink3) !important; }
+html.fc.th-dk.dk #gtabs.dd { background: var(--panel2) !important; border: 1px solid var(--line) !important; box-shadow: 0 10px 30px #0008 !important; }
+html.fc.th-dk.dk #gtabs.dd button { color: var(--ink2) !important; background: transparent !important; }
+html.fc.th-dk.dk #gtabs.dd button:hover { background: var(--hov) !important; color: var(--ink) !important; }
+html.fc.th-dk.dk #gtabs.dd button[aria-selected=true] { background: var(--sel) !important; color: var(--ink) !important; }
+html.fc.th-dk.dk #gtabs button small, html.fc.th-dk.dk #gtabs button[aria-selected=true] small { color: var(--ink3) !important; }
+html.fc.th-dk.dk #gtabs button .gi { background-color: #4a4843 !important; }
+html.fc.th-dk.dk #gsort button { background: transparent !important; color: var(--ink2) !important; border: 1px solid var(--line) !important; }
+html.fc.th-dk.dk #gsort button:hover { background: var(--hov) !important; }
+html.fc.th-dk.dk #gsort button[aria-pressed=true] { background: var(--sel) !important; color: var(--ink) !important; border-color: var(--selring) !important; }
+html.fc.th-dk.dk .uvis button.on { background: var(--sel) !important; color: var(--ink) !important; border-color: var(--selring) !important; } html.fc.th-dk.dk .uvis button.on span { color: var(--ink) !important; }
+html.fc.th-dk.dk #favb[aria-pressed=true] { background: var(--sel) !important; color: #f2c14e !important; border-color: var(--selring) !important; }
+/* 選んで いる カセット: 四角い 線を やめて、カセットの まわりに 細い 光 + 名前を 白く 太く */
+html.fc.th-dk.dk #games button.cur, html.fc.th-dk.dk #ugames button.cur, html.fc.th-dk.dk #gfav button.cur, html.fc.th-dk.dk #kgames button.cur { outline: none !important; }
+html.fc.th-dk.dk #games button.cur::before, html.fc.th-dk.dk #ugames button.cur::before, html.fc.th-dk.dk #gfav button.cur::before, html.fc.th-dk.dk #kgames button.cur::before { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--acc2), 0 6px 16px #000a !important; }
+html.fc.th-dk.dk #games button.cur > span, html.fc.th-dk.dk #ugames button.cur > span, html.fc.th-dk.dk #gfav button.cur > span { color: var(--ink) !important; }
+html.fc.th-dk.dk #games button > span, html.fc.th-dk.dk #gfav button > span { color: var(--ink2); }
+@media (min-width: 960px) {
+  html.fc.th-dk.dk #gfav.gl { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px 18px; }
+  html.fc.th-dk.dk #gfav.fscroll > *, html.fc.th-dk.dk #gfav.fscroll.ffit > * { flex: 0 0 150px; }
+  html.fc.th-dk.dk #gfav.gl.fscroll { gap: 18px; }
+}
+html.fc.th-dk.dk #sec-fav .fsw a span { color: inherit !important; }
+
+/* スマホの 下タブ: いつもは かくす。画面を スライド (スクロール) した とき だけ 出て、少し したら 自動で しまう (2026-12-11) */
+@media (max-width: 959px) {
+  html.fc.th-dk.dk body { padding-bottom: 0; }
+  html.fc.th-dk.dk .mast nav { transform: translateY(110%); transition: transform .25s ease; }
+  html.fc.th-dk.dk.navon .mast nav { transform: none; }
+}
+
+/* 左メニューの ジャンル (PC だけ、2026-12-11) */
+#sgen { display: none; }
+@media (min-width: 960px) {
+  html.fc.th-dk.dk #sgen { display: flex; flex-direction: column; gap: 1px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  html.fc.th-dk.dk #sgen .sgh { font: 600 11px/1 system-ui, sans-serif; color: var(--ink3); letter-spacing: .04em; padding: 0 12px 8px; }
+  html.fc.th-dk.dk #sgen button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-radius: 8px; color: var(--ink2); font: 500 13.5px/1.2 system-ui, sans-serif; padding: 7px 12px; cursor: pointer; box-shadow: none; }
+  html.fc.th-dk.dk #sgen button[hidden] { display: none; }
+  html.fc.th-dk.dk #sgen button:hover { background: var(--panel); color: var(--ink); }
+  html.fc.th-dk.dk #sgen button[aria-current] { background: var(--panel2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  html.fc.th-dk.dk #sgen button small { margin-left: auto; color: var(--ink3); font-size: 11px; }
+  html.fc.th-dk.dk #sgen button.tag { color: var(--ink3); }
+  html.fc.th-dk.dk #sgen .gi { background-color: #4a4843; }
+  html.fc.th-dk.dk #gcatw { display: none; }
+}
+/* PC の 左メニュー: ≡ の 中身も 最初から 出す (2026-12-11) */
+#sside { display: none; }
+@media (min-width: 960px) {
+  html.fc.th-dk.dk #langb { display: none !important; }
+  html.fc.th-dk.dk #sside { display: flex; flex-direction: column; gap: 1px; }
+  html.fc.th-dk.dk #sside h3 { font: 600 11px/1 system-ui, sans-serif; color: var(--ink3); letter-spacing: .04em; margin: 14px 0 0; padding: 12px 12px 8px; border-top: 1px solid var(--line); }
+  html.fc.th-dk.dk #sside a { display: flex; align-items: center; flex-wrap: wrap; color: var(--ink2); text-decoration: none; font: 500 13.5px/1.2 system-ui, sans-serif; padding: 7px 12px; border-radius: 8px; }
+  html.fc.th-dk.dk #sside a:hover { background: var(--panel); color: var(--ink); }
+  html.fc.th-dk.dk #sside a small { flex-basis: 100%; font-size: 11px; color: var(--ink3); margin: 3px 0 0 19px; }
+  html.fc.th-dk.dk #sside .sd-lang { display: flex; gap: 6px; padding: 0 12px; }
+  html.fc.th-dk.dk #sside .sd-lang button { flex: 1; background: var(--panel); color: var(--ink2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 0; font: 600 12.5px system-ui, sans-serif; cursor: pointer; box-shadow: none; }
+  html.fc.th-dk.dk #sside .sd-lang button[aria-pressed="true"] { background: var(--panel2); color: var(--ink); border-color: var(--ink3); }
+}
+/* PC の 遊ぶ 画面: 右の 説明書は 中だけ スクロールして 読む (2026-12-11) */
+@media (min-width: 960px) {
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #howto { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 180px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #4a4843 transparent; }
+}
+/* PC の 左メニュー: ロゴの 下の 説明は アイコンの 下から 始めて 1 行に (2026-12-11) */
+@media (min-width: 960px) { html.fc.th-dk.dk .logo small { margin: 6px 0 0 -29px !important; white-space: nowrap; } }
+/* 説明書の 拡大ボタン (× の 下) と 画面 いっぱいの 説明書 (2026-12-11) */
+html.fc.th-dk.dk #howto.man .mbig { position: absolute; top: 46px; right: 8px; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid #f4eedd88; background: #0000; color: #f4eedd; cursor: pointer; box-shadow: none; }
+html.fc.th-dk.dk #howto.man .mbig:hover { background: #ffffff22; }
+html.fc.th-dk.dk #howto.man.mini .mbig { display: none; }
+html.fc.th-dk.dk #howto.man.big .mmin { display: none; }
+html.fc.th-dk.dk #howto.man.big, html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #howto.man.big { position: fixed !important; inset: 0 !important; margin: auto !important; width: min(760px, calc(100vw - 32px)) !important; height: min(86vh, 960px) !important; max-height: none !important; z-index: 300; overflow-y: auto; overscroll-behavior: contain; border-radius: 12px; box-shadow: 0 24px 64px rgba(0, 0, 0, .6), 0 0 0 100vmax rgba(0, 0, 0, .66) !important; animation: manpop .18s ease-out; }
+@keyframes manpop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+html.man-big, html.man-big body { overflow: hidden; }
+html.fc.th-dk.dk #howto.man.big .mbig { top: 8px; }
+/* PC の 遊ぶ 画面: 題は 説明書の 上では なく、上の まん中 (ヘッダー) に 横長に 出す (2026-12-11) */
+@media (min-width: 960px) {
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) { padding-top: 18px; grid-template-rows: auto auto auto auto auto auto 1fr; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #gtitle { grid-column: 1 / -1; grid-row: 1; margin: 0 0 40px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #cv { grid-row: 2 / span 2; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #howto { grid-row: 2 / -1; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > .bar { grid-row: 4; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #pad { grid-row: 5; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #err { grid-row: 6; }
+}
+/* PC: 題名の 下の 行に 原題と ひとこと (サブタイトル) を 横に 並べる (線なし。2026-12-11) */
+@media (min-width: 960px) {
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #gtitle { display: block; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #gtitle h2 { margin: 0 !important; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #gtitle .gm { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #gtitle .gm > * { margin: 0 !important; line-height: 1.6; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) > #gtitle .gm > .gg { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; color: var(--ink2) !important; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+}
+/* 説明書の 表紙の サムネイルは 出さない (ゲーム画面と 同じなので。2026-12-11) */
+html.fc.th-dk.dk #howto.man .mcover > img { display: none !important; }
+html.fc.th-dk.dk #howto.man .mcover { grid-template-columns: 1fr !important; }
+/* PC: セレクト・スタートは 十字キーと A・B の 間の まん中、少し 下 (スマホとは 別。2026-12-11) */
+@media (min-width: 960px) {
+  html.fc.th-dk.dk body.t-play #player > #pad .ss { left: calc((168px + 100% - 166px) / 2) !important; top: 104px !important; bottom: auto !important; transform: translateX(-50%) !important; gap: 14px; }
+}
+/* PC: × で 小さく した 説明書は、右上の 小さな 本の アイコンに する。押すと ひらく (2026-12-11) */
+@media (min-width: 960px) {
+  html.fc.th-dk.dk body.t-play #player > #howto.man.mini { justify-self: end; width: 52px !important; min-width: 0 !important; height: 52px !important; padding: 0 !important; overflow: hidden !important; border-radius: 14px; }
+  html.fc.th-dk.dk #howto.man.mini .mcover { padding: 0 !important; margin: 0 !important; min-height: 0 !important; height: 52px; border: 0 !important; background: var(--panel2) !important; box-shadow: inset 0 0 0 1px var(--line) !important; }
+  html.fc.th-dk.dk #howto.man.mini .mcover > :not(.mmin) { display: none !important; }
+  html.fc.th-dk.dk #howto.man.mini .mcover .mmin { position: absolute; inset: 0; width: 52px; height: 52px; border: 0; border-radius: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ecebe7' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z'/%3E%3Cpath d='M12 6.5v13'/%3E%3C/svg%3E") center / 24px 24px no-repeat; }
+  html.fc.th-dk.dk #howto.man.mini .mcover .mmin:hover { background-color: #ffffff14; }
+  html.fc.th-dk.dk #howto.man.mini .mcover .mmin i { display: none; }
+}
+/* PC: 説明書を 本の アイコンに した ときは、その 分 ゲーム画面を 大きく (画面の 高さに 入る まで。2026-12-11) */
+@media (min-width: 960px) {
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])):has(> #howto.man.mini) { grid-template-columns: minmax(0, 1fr) 52px; }
+  html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])):has(> #howto.man.mini) > :is(#cv, .bar, #pad, #err), html.fc.th-dk.dk body.t-play #player.mgrow > :is(#cv, .bar, #pad, #err) { width: 100%; max-width: max(620px, calc((100vh - 24px) * 1.14)); justify-self: center; box-sizing: border-box; }
+}
+/* 全画面 (ズーム): 画面 全体を おおう。右に 下の フッターや 説明書の 列を 出さない (2026-12-11) */
+html.fc.th-dk.dk.lab-full .sitefoot, html.fc.th-dk.dk.lab-full #howto, html.fc.th-dk.dk.lab-full #gtitle { display: none !important; }
+html.fc.th-dk.dk.lab-full .wrap { left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important; width: auto !important; max-width: none !important; margin: 0 !important; background: #000 !important; }
+/* 入門の ボタン (エディタを ひらく など): 昔の 黄色を やめて、ダークの オレンジに (2026-12-11) */
+html.fc.th-dk.dk #learn a.lbtn { background: var(--acc); color: var(--accink); border-radius: 10px; box-shadow: none; transition: background .15s; }
+html.fc.th-dk.dk #learn a.lbtn:hover { background: var(--acc2); }
+html.fc.th-dk.dk #gqw:focus-within { outline-color: var(--acc); }   /* 検索窓の わくも オレンジ (2026-12-11) */

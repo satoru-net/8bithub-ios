@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8BIT-HUB とは / About 8BIT-HUB</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="8BIT-HUB は、ブラウザの 中の 8 ビットの ゲーム機 RE-8 で、ゲームを 遊んだり 作ったり できる 場所です。">
+<style>
+  body { margin: 0; background: #1f1e1c; color: #ecebe7; font: 15px/1.75 system-ui, sans-serif; }
+  header { background: #34322f; border-bottom: 3px solid #3a3935; }
+  header .in, main { max-width: 760px; margin: 0 auto; padding: 12px 18px; box-sizing: border-box; }
+  header .in { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .logo { color: #ecebe7; font: 800 22px ui-monospace, monospace; text-decoration: none; } .logo b { color: #e9a07f; }
+  #lang { font: 700 13px system-ui; border-radius: 8px; border: 1.5px solid #3a3935; background: #2a2927; color: #ecebe7; padding: 6px 12px; cursor: pointer; }
+  h1 { font-size: 26px; margin: 18px 0 6px; } h2 { font-size: 17px; margin: 26px 0 8px; color: #e9a07f; border-bottom: 2px solid #3a3935; padding-bottom: 3px; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; } dt { font-weight: 700; color: #a9a59d; } dd { margin: 0; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 10px; } }
+  a { color: #e9a07f; font-weight: 700; } a:hover { color: #c0392b; }
+  p, li { margin: 6px 0; } small { color: #a9a59d; }
+  .back { display: inline-block; margin: 28px 0 40px; }
+  .osg { columns: 2 280px; column-gap: 24px; padding: 0; margin: 10px 0; list-style: none; font-size: 13.5px; } .osg li { break-inside: avoid; margin: 0 0 4px; }
+  .osg small { color: #a9a59d; font-size: 11.5px; }
+  [lang=ja] .en, [lang=en] .ja { display: none; }
+  .lead { font-size: 16px; } ul { padding-left: 1.3em; } .go { display: inline-block; margin: 6px 8px 0 0; padding: 8px 14px; border-radius: 8px; background: #34322f; color: #ecebe7; text-decoration: none; } .go:hover { color: #fff; background: #45423e; }
+  .hero { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; padding: 6px; }
+  @media (min-width: 600px) { .hero { grid-template-columns: repeat(4, 1fr); } }
+  .hero .tv { position: relative; aspect-ratio: 256 / 240; background: #000; border-radius: 4px; overflow: hidden; }
+  .hero .tv img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: auto; transition: opacity .3s; }
+  .hero .tv::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, #0000 0 2px, #0002 2px 3px); }
+  .hero { position: relative; margin: 14px 0 6px; border-radius: 10px; overflow: hidden; background: #191817; border: 3px solid #191817; box-shadow: 0 4px 0 #3a3935; }
+  .strip { display: flex; gap: 6px; padding: 6px; width: max-content; animation: slide 60s linear infinite; }
+  .strip img { width: 80px; height: 75px; image-rendering: pixelated; border-radius: 3px; display: block; }
+  .strip.r { animation-direction: reverse; animation-duration: 70s; padding-top: 0; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .strip { animation: none; } }
+  .hero .cap { position: absolute; inset: auto 0 0 0; padding: 30px 14px 10px; background: linear-gradient(transparent, #1d1b17ee 60%); color: #ecebe7; font: 800 20px ui-monospace, monospace; letter-spacing: .04em; }
+  .hero .cap b { color: #e9a07f; }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+  .num { background: #262523; border: 2px solid #3a3935; border-radius: 8px; padding: 10px 6px; text-align: center; }
+  .num b { display: block; font: 800 28px ui-monospace, monospace; color: #e9a07f; line-height: 1.1; }
+  .num span { font-size: 12px; color: #a9a59d; }
+  @media (max-width: 560px) { .nums { grid-template-columns: repeat(2, 1fr); } }
+  .bars { margin: 8px 0 4px; } .bar { display: grid; grid-template-columns: 7.5em 1fr 2.2em; align-items: center; gap: 8px; margin: 5px 0; font-size: 13px; }
+  .bar i { display: block; height: 12px; border-radius: 6px; background: #d9825b; width: 0; transition: width .9s ease-out; }   /* ダークに 合わせて 1 色の オレンジ (2026-12-11) */
+  .bar { background: linear-gradient(#2d2c29, #2d2c29) calc(7.5em + 8px) 50% / calc(100% - 7.5em - 2.2em - 16px) 12px no-repeat; }
+  .bar em { font-style: normal; font-weight: 700; text-align: right; font-family: ui-monospace, monospace; }
+  .flow { display: flex; align-items: stretch; gap: 0; margin: 12px 0 6px; flex-wrap: wrap; }
+  .flow .st { flex: 1 1 0; min-width: 120px; background: #262523; border: 2px solid #191817; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 13px; box-shadow: 0 3px 0 #191817; }
+  .flow .st .ic { display: block; font: 800 22px ui-monospace, monospace; color: #e9a07f; margin-bottom: 2px; }
+  .flow .ar { align-self: center; padding: 0 6px; color: #e9a07f; font-weight: 800; font-size: 20px; }
+  .flow code { font-size: 11px; background: #191817; color: #9fe870; padding: 1px 4px; border-radius: 3px; }
+  .flow { counter-reset: st; } .flow .st { position: relative; counter-increment: st; } .flow .st::before { content: counter(st); position: absolute; top: -9px; left: -7px; width: 20px; height: 20px; border-radius: 50%; background: #34322f; color: #ecebe7; font: 700 11px/20px system-ui; }
+  @media (max-width: 560px) { .flow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; } .flow .ar { display: none; } .flow .st { min-width: 0; padding: 8px 6px; } }
+  .note { font-size: 12px; color: #a9a59d; }
+html #langb.sideb, .mast #acct #langb.sideb { display: inline-flex; flex-direction: column; justify-content: center; gap: 4px; width: 38px; height: 34px; padding: 0 9px; border-radius: 8px; box-sizing: border-box; cursor: pointer; }
+#langb.sideb span { display: block; height: 2.5px; border-radius: 2px; background: currentColor; }
+#sidenav[hidden] { display: none; }
+#sidenav .sd-bg { position: fixed; inset: 0; z-index: 1000; background: #0007; }
+#sidenav .sd { position: fixed; z-index: 1001; top: 0; right: 0; bottom: 0; width: min(280px, 82vw); overflow: auto; background: #2d2c29; color: #ecebe7; padding: 16px 18px 24px; box-sizing: border-box; box-shadow: -6px 0 20px #0005; border-left: 4px solid #34322f; animation: sdin .18s ease-out; }
+@keyframes sdin { from { transform: translateX(100%); } }
+#sidenav .sd-x { position: absolute; right: 10px; top: 8px; width: 36px; height: 36px; border: 0; background: none; color: #e9a07f; font-size: 26px; line-height: 1; cursor: pointer; }
+#sidenav h3 { margin: 22px 0 8px; font-size: 12px; color: #e9a07f; letter-spacing: .05em; }
+#sidenav h3:first-of-type { margin-top: 30px; }
+#sidenav .sd-lang { display: flex; gap: 6px; }
+#sidenav .sd-lang button { flex: 1; padding: 9px 0; border-radius: 8px; border: 1.5px solid #34322f; background: #262523; color: #e9a07f; font: 700 14px system-ui, sans-serif; cursor: pointer; }
+#sidenav .sd-lang button[aria-pressed=true] { background: #34322f; color: #ecebe7; }
+#sidenav .sd a { display: block; padding: 10px 4px; border-bottom: 1px solid #3a3935; color: #ecebe7; text-decoration: none; font-weight: 700; }
+#sidenav .sd a:hover { color: #e9a07f; }
+html.sd-open, html.sd-open body { overflow: hidden; }
+#sidenav .sd a small { display: block; font-weight: 400; font-size: 12px; color: #a9a59d; }
+  .mast #langb.sideb { color: #ecebe7; background: #2a2927; border: 1.5px solid #3a3935; margin-left: 8px; }
+
+  /* めくると どんどん 出る (2026-12-10): 見出しは キーボードで 打つ、絵は ドットで 描く、箱は ドットで あらわれる */
+  html.fx [data-ty] .u { color: transparent; }
+  html.fx [data-ty] .u a, html.fx [data-ty] .u * { color: transparent !important; }
+  html.fx li[data-ty]:not(.done)::marker { color: transparent; }
+  .kc { display: inline-block; width: .55em; height: 1.05em; margin-left: 1px; vertical-align: -.15em; background: #34322f; animation: kc .5s steps(1) infinite; }
+  @keyframes kc { 50% { opacity: 0; } }
+  h1 .kc, h2 .kc { background: currentColor; }
+  h2 { display: flex; align-items: center; gap: 10px; font-family: ui-monospace, "Cascadia Mono", monospace; letter-spacing: .02em; }
+  h2::before { content: ">"; color: #e9a07f; font-weight: 800; }
+  h2 canvas.pix { width: 28px; height: 28px; image-rendering: pixelated; margin-left: auto; }
+  html.fx .pxin { position: relative; }
+  .pxv { position: absolute; inset: -2px; pointer-events: none; image-rendering: pixelated; width: calc(100% + 4px); height: calc(100% + 4px); z-index: 2; }
+  html.fx .bars .bar { opacity: 0; transition: opacity .2s; } html.fx .bars.on .bar { opacity: 1; }
+  /* 見出しの ドット絵の 動き */
+  h2 canvas.pix.m-heart { animation: beat 1.6s ease-in-out infinite; }
+  @keyframes beat { 0%, 40%, 100% { transform: scale(1); } 10%, 30% { transform: scale(1.22); } 20% { transform: scale(1.05); } }
+  h2 canvas.pix.m-star { animation: twk 2.4s ease-in-out infinite; }
+  @keyframes twk { 0%, 70%, 100% { transform: rotate(0) scale(1); filter: none; } 80% { transform: rotate(-12deg) scale(1.2); filter: brightness(1.35); } 90% { transform: rotate(10deg) scale(1.1); } }
+  h2 canvas.pix { transition: transform .2s; } h2 canvas.pix.m-tilt { transform: rotate(-8deg); }
+  @media (prefers-reduced-motion: reduce) { h2 canvas.pix { animation: none !important; transition: none; } }
+  h2 { position: relative; } h2 canvas.pix { position: relative; z-index: 3; }
+  .ptl { position: absolute; z-index: 2; pointer-events: none; image-rendering: pixelated; }
+  .sprite { display: block; margin: 18px auto 0; width: 96px; height: 96px; image-rendering: pixelated; }
+  .bye { text-align: center; font: 800 14px ui-monospace, monospace; color: #e9a07f; margin: 6px 0 0; min-height: 1.5em; }
+
+  /* 下を 歩く ロボット: めくった 分だけ 進む。上に もどすと 向きを かえて もどる */
+  #walker { position: fixed; left: 0; bottom: 6px; z-index: 50; width: 48px; height: 48px; image-rendering: pixelated; pointer-events: none; transition: left .12s linear; }
+  #walker.flip { transform: scaleX(-1); }
+  #ground { position: fixed; left: 0; right: 0; bottom: 0; height: 6px; z-index: 49; pointer-events: none; background: repeating-linear-gradient(90deg, #2d2c29 0 6px, #45423e 6px 12px); opacity: .85; }
+  body { padding-bottom: 60px; }
+  @media (prefers-reduced-motion: reduce) { #walker, #ground { display: none; } }
+  .topback { display: inline-block; margin: 12px 0 0; font-size: 13px; }
+</style>
+<script>try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('fx'); } catch (_) {}
+try { document.documentElement.lang = localStorage.getItem('re8-lang') || (/^ja\b/i.test(navigator.language || '') ? 'ja' : 'en'); } catch (_) {}</script>
+<style id="dk2">/* ダーク (2026-12-11): ヘッダーは いちばん 暗く、ロゴは 白、押して ほしい ボタンだけ オレンジ */
+header, header .in, .mast { background: #191817 !important; border-bottom: 1px solid #3a3935 !important; box-shadow: none !important; }
+.logo, .logo b, header .home { color: #ecebe7 !important; }
+a { text-decoration-color: #77736c; }
+.go, .btn.red { background: #d9825b !important; color: #1b120d !important; box-shadow: none !important; border-color: #d9825b !important; }
+</style>
+</head>
+<body>
+<header><div class="in mast"><a class="logo" href="/">8BIT<b>-HUB</b></a><span style="display:flex;align-items:center"><button id="lang" type="button"></button></span></div></header>
+<main>
+<a class="topback" href="/"><span class="ja">← 8BIT-HUB に もどる</span><span class="en">← Back to 8BIT-HUB</span></a>
+<div class="hero" aria-hidden="true" id="hero"></div>
+<h1><span class="ja">8BIT-HUB とは</span><span class="en">About 8BIT-HUB</span></h1>
+<p class="ja lead">8BIT-HUB は、ブラウザの 中で 動く 8 ビットの ゲーム機「RE-8」で、ゲームを 遊んだり 作ったり できる 場所です。</p>
+<p class="en lead">8BIT-HUB is a place to play and make games on RE-8, an 8-bit game console that runs in your browser.</p>
+
+<h2><span class="ja">想い</span><span class="en">Why we made it</span></h2>
+<p class="ja">小さな 画面と 少しの 音で、いつまでも 遊べる。そんな レトロな ゲームが 好きです。<br>
+今も 世界中で、8 ビットの ゲームを 作り続けて いる 人たちが います。その ゲームを 大切に 残して、これからも 遊び続けられる ように したい。そして、新しい 作り手も 生まれて ほしい。そう 思って 8BIT-HUB を 作りました。</p>
+<p class="en">We love retro games: a small screen, a few sounds, and fun that lasts.<br>
+People around the world still make new 8-bit games today. We want to keep those games safe, keep playing them for years to come, and help new makers get started. That is why we made 8BIT-HUB.</p>
+
+
+<h2><span class="ja">遊ぶ</span><span class="en">Play</span></h2>
+<div class="flow"><div class="st"><span class="ic">✉</span><span class="ja">世界中の 作者</span><span class="en">Authors worldwide</span></div><div class="ar">→</div><div class="st"><span class="ic">✓</span><span class="ja">掲載の 許可</span><span class="en">Permission</span></div><div class="ar">→</div><div class="st"><span class="ic">あ</span><span class="ja">日本語版も 作る</span><span class="en">Japanese version too</span></div><div class="ar">→</div><div class="st"><span class="ic">▶</span><span class="ja">だれでも 遊べる</span><span class="en">Anyone can play</span></div></div>
+
+<ul class="ja">
+<li>世界中の 作者が オープンソースで 公開して いる 8 ビットの ゲームを、そのまま 遊べます。どの ゲームも、作者の 許可を もらって 載せて います。</li>
+<li>文字を 読む ゲームの 多くには、この サイトで 作った 日本語版 (非公式) が あります。これも 作者の 許可を もらって います。</li>
+<li>ゲームごとに、説明書 (ものがたり・あそびかた・操作方法) と、作者・ライセンス・ソースを 載せて います。</li>
+<li>スマホでは 画面の 十字キーと A・B ボタンで、パソコンでは キーボードや ゲームパッドで 遊べます。</li>
+</ul>
+<ul class="en">
+<li>Play 8-bit games that authors around the world share as open source. Every game is listed with its author's permission.</li>
+<li>Many games with text also have an unofficial Japanese version made here, also with the author's permission.</li>
+<li>Each game has a manual (story, how to play, controls) and shows its author, license and source.</li>
+<li>Play with the on-screen D-pad and A/B buttons on a phone, or with a keyboard or gamepad on a computer.</li>
+</ul>
+
+<h2><span class="ja">作る</span><span class="en">Make</span></h2>
+<div class="flow"><div class="st"><span class="ic">{ }</span><span class="ja">JavaScript で 書く</span><span class="en">Write JavaScript</span><br><code>sprite.put()</code></div><div class="ar">→</div><div class="st"><span class="ic">6502</span><span class="ja">機械語に 変わる</span><span class="en">Becomes machine code</span></div><div class="ar">→</div><div class="st"><span class="ic">RE-8</span><span class="ja">8 ビット機で 動く</span><span class="en">Runs on the 8-bit console</span></div><div class="ar">→</div><div class="st"><span class="ic">♥</span><span class="ja">投稿して 遊んで もらう</span><span class="en">Post and share</span></div></div>
+
+<ul class="ja">
+<li>JavaScript の 小さな 部分で ゲームを 書くと、6502 の 機械語に なって、RE-8 の 中で 動きます。</li>
+<li>「入門」で 少しずつ 作り方を 覚えられます。この サイトの サンプルの ソースも 見て、いじれます。</li>
+<li>作った ゲームは 投稿できます。ソースを 公開するか、ライセンスも えらべます。</li>
+</ul>
+<ul class="en">
+<li>Write a game in a small part of JavaScript; it becomes 6502 machine code and runs on RE-8.</li>
+<li>Learn step by step in "Learn", and view and edit the source of the samples on this site.</li>
+<li>You can post your games, and choose whether to share the source and under which license.</li>
+</ul>
+
+<h2><span class="ja">大事に して いる こと</span><span class="en">What we care about</span></h2>
+<ul class="ja">
+<li>ゲームの 著作権は、それぞれの 作者に あります。作者の 許可が ない ゲームは 載せません。</li>
+<li>ゲーム機メーカーの プログラム・絵・音は 使って いません。RE-8 は この サイトの 仮想の ゲーム機です。</li>
+<li>エミュレータ・声・字形などの クレジットは <a href="/credits.html">クレジット</a> に まとめて います。</li>
+</ul>
+<ul class="en">
+<li>Each game's copyright belongs to its author. Games are listed only with the author's permission.</li>
+<li>No programs, graphics or sound from console makers are used. RE-8 is this site's own virtual console.</li>
+<li>Credits for the emulator, voices, fonts and more are on the <a href="/credits.html">Credits</a> page.</li>
+</ul>
+
+<h2><span class="ja">数字で 見る 8BIT-HUB</span><span class="en">8BIT-HUB in numbers</span></h2>
+<div class="nums"><div class="num"><b id="n-g">–</b><span class="ja">遊べる ゲーム</span><span class="en">games</span></div><div class="num"><b id="n-a">–</b><span class="ja">作者</span><span class="en">authors</span></div><div class="num"><b id="n-j">–</b><span class="ja">日本語版</span><span class="en">Japanese versions</span></div><div class="num"><b id="n-s">–</b><span class="ja">サンプル</span><span class="en">samples</span></div></div>
+<div class="bars" id="bars"></div>
+<p class="note"><span class="ja">ジャンル別の 本数 (日本語版は 元の 版と 合わせて 1 本)。数字は いまの 一覧から 出して います。</span><span class="en">Games by genre (a Japanese version counts with its original). Numbers come from the live list.</span></p>
+
+<h2><span class="ja">作った 人</span><span class="en">Who made it</span></h2>
+<p class="ja"><a href="https://basic-hub.satoru.net/">BASIC-HUB</a> と 同じ 作者 (satoru.net) が 作って います。ソースは <a href="https://git.satoru.net/8bit-hub/source/">こちら</a> で 公開して います。</p>
+<p class="en">Made by satoru.net, the maker of <a href="https://basic-hub.satoru.net/">BASIC-HUB</a>. The source is <a href="https://git.satoru.net/8bit-hub/source/">public</a>.</p>
+
+<p><a class="go" href="/"><span class="ja">▶ 遊ぶ</span><span class="en">▶ Play</span></a><a class="go" href="/#make"><span class="ja">＋ 作る</span><span class="en">＋ Make</span></a></p>
+<canvas class="sprite" id="sprite" width="16" height="16" aria-hidden="true"></canvas><p class="bye" data-ty><span class="ja">GAME START!</span><span class="en">GAME START!</span></p>
+<a class="back" href="/"><span class="ja">← 8BIT-HUB に もどる</span><span class="en">← Back to 8BIT-HUB</span></a>
+</main>
+<script>
+const b = document.getElementById('lang'), L = document.documentElement.lang;
+b.textContent = L === 'en' ? '日本語' : 'English';
+b.onclick = () => { try { localStorage.setItem('re8-lang', L === 'en' ? 'ja' : 'en'); } catch (_) {} location.reload(); };
+</script>
+<script>
+(async () => { try {
+  const d = await (await fetch('/list.json', { cache: 'no-cache' })).json(), J = document.documentElement.lang !== 'en';
+  const bs = [...new DOMParser().parseFromString(d.html, 'text/html').querySelectorAll('button[data-rom]')], id = b => b.dataset.rom.split('/').pop().replace(/\.nes$/, '');
+  const ids = new Set(bs.map(id)), base = bs.filter(b => !(/_ja$/.test(id(b)) && ids.has(id(b).replace(/_ja$/, ''))));
+  const own = base.filter(b => 'own' in b.dataset), ja = bs.filter(b => /_ja$/.test(id(b)));
+  const au = new Set(base.filter(b => !('own' in b.dataset)).map(b => ((d.howto[id(b)] || {}).by || '').replace(/ ?\((音楽|music)[^)]*\)/g, '').split(/、|, /)[0].trim()).filter(Boolean));
+  const put = (k, v) => { const e = document.getElementById(k), t0 = performance.now(), D = 1600; const f = t => { const x = Math.min(1, (t - t0) / D), n = Math.round(v * (1 - Math.pow(1 - x, 3))); e.textContent = n; if (x < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };   // 0 から ゆっくり 数えあがる
+  ['n-g', 'n-a', 'n-j', 'n-s'].forEach(k => document.getElementById(k).textContent = '0');
+  const go = () => { put('n-g', base.length); put('n-a', au.size); put('n-j', ja.length); put('n-s', own.length); };
+  // 数字の 箱が 半分 見えたら 数えはじめる (速く めくっても、見えて から 数える)
+  { const io2 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io2.disconnect(); setTimeout(go, 250); } }, { threshold: .6 }); io2.observe(document.querySelector('.nums')); }
+  const G5 = { 5: 0, 7: 2 }, NM = J ? { 0: 'アクション', 1: 'シューティング', 2: 'パズル', 3: 'RPG', 4: 'スポーツ', 6: '音楽' } : { 0: 'Action', 1: 'Shooter', 2: 'Puzzle', 3: 'RPG', 4: 'Sports', 6: 'Music' }, c = {};
+  base.forEach(b => { const g = G5[b.dataset.g] ?? +b.dataset.g; c[g] = (c[g] || 0) + 1; });
+  const mx = Math.max(...Object.values(c)), box = document.getElementById('bars');
+  box.innerHTML = Object.keys(NM).sort((a, b) => (c[b] || 0) - (c[a] || 0) || a - b).map(g => '<div class="bar"><span>' + NM[g] + '</span><i data-w="' + Math.round((c[g] || 0) / mx * 100) + '"></i><em>' + (c[g] || 0) + '</em></div>').join('');
+  const grow = () => requestAnimationFrame(() => setTimeout(() => box.querySelectorAll('i').forEach(i => i.style.width = i.dataset.w + '%'), 50)); document.documentElement.classList.contains('fx') && !box.classList.contains('on') ? addEventListener('bars-on', grow, { once: true }) : grow();
+  const im = own.map(b => 'anim/' + id(b) + '.webp').sort(() => Math.random() - .5);   // この サイトで 作った サンプルの 動く 絵だけ (ほかの 作者の 絵は 使わない)
+  const fill = (el, a) => { const h = a.map(s => '<img src="/' + s + '" alt="" width="80" height="75">').join(''); el.innerHTML = h + h; };
+  // 画面を 何枚か 大きめに ならべて、1 枚ずつ つぎつぎ 切りかえる
+  const hero = document.getElementById('hero'), N = matchMedia('(min-width: 600px)').matches ? 4 : 2; let k = 0, t = 0;
+  im.forEach(s => { new Image().src = '/' + s; });
+  const tvs = Array.from({ length: N }, () => { const d = document.createElement('div'); d.className = 'tv'; d.innerHTML = '<img alt=""><img alt="" style="opacity:0">'; hero.appendChild(d); return d; });
+  tvs.forEach(d => { d.firstChild.src = '/' + im[k++ % im.length]; d.top = d.firstChild; });
+  const swap = () => { const d = tvs[t++ % N], [a, b] = d.children, back = d.top === a ? b : a; back.onload = () => { back.style.opacity = 1; d.top.style.opacity = 0; d.top = back; }; back.src = '/' + im[k++ % im.length]; };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(swap, 1300);
+} catch (_) {} })();
+</script>
+<script>
+// めくると 出て くる 仕掛け。動きを 止める 設定の 人には 何も しない (はじめから ぜんぶ 見える)
+(() => {
+  const FX = document.documentElement.classList.contains('fx');
+  // ドット絵 (8×8)。. は すきま、1〜3 は 色
+  const PAL = { 1: '#8c1d1d', 2: '#e0b11c', 3: '#2b2520', 4: '#f4eedd', 5: '#3f9a3a' };
+  const ART = {
+    heart: ['.11.11..', '1221111.', '12111111', '11111111', '.111111.', '..1111..', '...11...', '........'],
+    pad:   ['........', '.333333.', '33433333', '34443121', '33433333', '.333333.', '........', '........'],
+    key:   ['33333333', '34343434', '33333333', '43434343', '33333333', '34444443', '33333333', '........'],
+    shield:['..3333..', '.3....3.', '.3....3.', '22222222', '22233222', '22233222', '22222222', '22222222'],
+    chart: ['.......2', '.....2.2', '.....2.2', '...1.2.2', '...1.212', '.1.1.212', '.1.1.212', '33333333'],
+    star:  ['...2....', '...2....', '..222...', '2222222.', '.22222..', '.22.22..', '.2...2..', '........'],
+  };
+  const ICON = ['heart', 'pad', 'key', 'shield', 'chart', 'star'];
+  const draw = (cv, rows, scale, ms) => { const c = cv.getContext('2d'), px = [];
+    rows.forEach((r, y) => [...r].forEach((ch, x) => { if (PAL[ch]) px.push([x, y, PAL[ch]]); }));
+    if (!FX || !ms) { px.forEach(([x, y, f]) => { c.fillStyle = f; c.fillRect(x * scale, y * scale, scale, scale); }); return; }
+    let i = 0; const step = ms ? Math.max(1, Math.ceil(px.length / (ms / 16))) : px.length;
+    const t = () => { for (let k = 0; k < step && i < px.length; k++, i++) { const [x, y, f] = px[i]; c.fillStyle = f; c.fillRect(x * scale, y * scale, scale, scale); } if (i < px.length) requestAnimationFrame(t); }; t(); };
+
+  // 見出しの ドット絵を、それぞれ らしく 動かす (描き終わって から)
+  const paint = (cv, rows) => { const c = cv.getContext('2d'); c.clearRect(0, 0, 8, 8); rows.forEach((r, y) => [...r].forEach((ch, x) => { if (PAL[ch]) { c.fillStyle = PAL[ch]; c.fillRect(x, y, 1, 1); } })); };
+  const sub = (rows, x, y, ch) => rows.map((r, j) => j === y ? r.slice(0, x) + ch + r.slice(x + 1) : r);
+  const live = cv => { if (cv._live) return; cv._live = 1; const a = cv.dataset.art, R = ART[a]; let n = 0;
+    if (a === 'heart' || a === 'star') { cv.classList.add('m-' + a); return; }   // ドキドキ・キラッは 形を 動かす (CSS)
+    setInterval(() => { n++; let f = R;
+      if (a === 'pad') { cv.classList.toggle('m-tilt', n % 6 < 3); f = n % 2 ? sub(sub(f, 5, 3, '2'), 7, 3, '4') : sub(f, 6, 3, '4'); }   // ボタンを ぽちぽち、少し かたむける
+      else if (a === 'key') { const keys = []; R.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === '4') keys.push([x, y]); })); const [x, y] = keys[(n * 5) % keys.length]; f = sub(R, x, y, '2'); }   // キーが 1 つずつ 光る (打って いる)
+      else if (a === 'shield') { if (n % 4 < 2) f = ['..3333..', '.3....3.', '......3.'].concat(R.slice(3)); }   // かぎが あいたり しまったり
+      else if (a === 'chart') { const h = Math.min(7, n % 12); f = R.map((r, y) => y === 7 ? r : [...r].map(ch => ch !== '.' && (7 - y) <= h ? ch : '.').join('')); }   // 棒が のびて いく
+      paint(cv, f); }, a === 'chart' ? 160 : a === 'key' ? 140 : 420); };
+
+  // もっと 大きく: 見出しの 中を とびまわる 小さな ドット (パーティクル)
+  const MINI = { heart: ['.1.1.', '11111', '11111', '.111.', '..1..'], spark: ['..2..', '.222.', '22222', '.222.', '..2..'], key: ['333', '343', '333'], up: ['..2..', '.222.', '2.2.2', '..2..', '..2..'], note: ['..33', '..3.', '..3.', '333.', '33..'] };
+  const spawn = (h, rows, x, y, dx, dy, ms, rot) => { const c = document.createElement('canvas'), W = rows[0].length, H = rows.length; c.width = W; c.height = H; c.className = 'ptl';
+    const g = c.getContext('2d'); rows.forEach((r, j) => [...r].forEach((ch, i) => { if (PAL[ch]) { g.fillStyle = PAL[ch]; g.fillRect(i, j, 1, 1); } }));
+    c.style.cssText = `left:${x}px;top:${y}px;width:${W * 3}px;height:${H * 3}px`; h.appendChild(c);
+    c.animate([{ transform: 'translate(0,0) scale(.6) rotate(0)', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(1.1) rotate(${rot || 0}deg)`, opacity: 0 }], { duration: ms, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => c.remove(); };
+  const at = cv => { const h = cv.parentElement, a = cv.getBoundingClientRect(), b = h.getBoundingClientRect(); return [h, a.left - b.left + a.width / 2, a.top - b.top + a.height / 2, b.width]; };
+  const big = cv => { if (cv._big || !FX) return; cv._big = 1; const a = cv.dataset.art;
+    // 出て くる とき: 上から 落ちて きて はずむ
+    cv.animate([{ transform: 'translateY(-60px) rotate(-30deg)', opacity: 0 }, { transform: 'translateY(4px) rotate(8deg)', opacity: 1, offset: .55 }, { transform: 'translateY(-10px)', offset: .75 }, { transform: 'translateY(0)' }], { duration: 750, easing: 'ease-out' });
+    const loop = { heart: 1500, pad: 2200, key: 900, shield: 2600, chart: 2000, star: 4200 }[a];
+    setInterval(() => { if (document.hidden || !cv.isConnected) return; const r = cv.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const [h, x, y, w] = at(cv);
+      if (a === 'heart') for (let i = 0; i < 4; i++) setTimeout(() => spawn(h, MINI.heart, x - 8 + Math.random() * 10, y - 6, -40 + Math.random() * 50, -50 - Math.random() * 40, 1300, -20 + Math.random() * 40), i * 140);   // ハートが ふわふわ のぼる
+      else if (a === 'pad') { cv.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(-26px) rotate(-14deg)', offset: .4 }, { transform: 'translateY(0) rotate(6deg)', offset: .75 }, { transform: 'translateY(0) rotate(0)' }], { duration: 650, easing: 'ease-out' }); spawn(h, MINI.note, x - 6, y - 8, -60, -30, 1000, -30); }   // ジャンプして 音符
+      else if (a === 'key') { cv.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(0)' }], { duration: 160 }); spawn(h, MINI.key, x - 4, y - 6, -30 - Math.random() * 70, -20 - Math.random() * 30, 800, Math.random() * 90); }   // カタカタ ゆれて キーが とびでる
+      else if (a === 'shield') { cv.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-18deg)', offset: .2 }, { transform: 'rotate(16deg)', offset: .4 }, { transform: 'rotate(-10deg)', offset: .6 }, { transform: 'rotate(0)' }], { duration: 600 }); for (let i = 0; i < 5; i++) spawn(h, MINI.spark, x - 6, y - 6, Math.cos(i * 1.26) * 40, Math.sin(i * 1.26) * 30, 700); }   // ガチャガチャ して キラッ
+      else if (a === 'chart') { cv.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(1.35) translateY(-4px)', offset: .5 }, { transform: 'scaleY(1)' }], { duration: 500, easing: 'ease-out' }); spawn(h, MINI.up, x - 6, y - 10, 0, -60, 1100); }   // 上むき 矢印が とびだす
+      else if (a === 'star') { const d = -(w - 60); cv.animate([{ transform: 'translateX(0) rotate(0)' }, { transform: `translateX(${d}px) translateY(-18px) rotate(-720deg)`, offset: .5 }, { transform: 'translateX(0) rotate(-1440deg)' }], { duration: 2200, easing: 'ease-in-out' });   // 見出しの 端から 端まで 回りながら 飛ぶ
+        for (let i = 0; i < 12; i++) setTimeout(() => { const [h2, x2, y2] = at(cv); spawn(h2, MINI.spark, x2 - 6, y2 - 6, -10 + Math.random() * 20, 10 + Math.random() * 20, 700); }, i * 170); }
+    }, loop); };
+  // 見出しの 右に ドット絵を 置く
+  const H2 = [...document.querySelectorAll('main h2')];
+  H2.forEach((h, n) => { const cv = document.createElement('canvas'); cv.className = 'pix'; cv.width = cv.height = 8; cv.setAttribute('aria-hidden', 'true'); cv.dataset.art = ICON[n % ICON.length]; h.appendChild(cv); h.dataset.ty = ''; });
+  document.querySelector('main h1').dataset.ty = '';
+  document.querySelectorAll('main p:not(.note):not(.bye), main li').forEach(e => { if (!e.closest('.flow, .nums, #hero') && !e.querySelector('.go')) e.dataset.ty = ''; });
+  if (!FX) { document.querySelectorAll('canvas.pix').forEach(cv => draw(cv, ART[cv.dataset.art], 1, 0)); draw(document.getElementById('sprite'), BIG(), 1, 0); return; }
+  // キーボードで 打つ: 字を とうめいに して おいて、前から 色を つける (字が ふえても 下が ずれない)
+  const prep = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), ns = []; while (w.nextNode()) if (w.currentNode.nodeValue.trim() && !w.currentNode.parentElement.closest('canvas') && w.currentNode.parentElement.getClientRects().length) ns.push(w.currentNode);
+    el._ty = ns.map(n => { const t = document.createElement('span'), u = document.createElement('span'), s = n.nodeValue; u.className = 'u'; u.textContent = s; n.replaceWith(t, u); return { t, u, s }; }); };
+  const type = (el, speed) => new Promise(ok => { if (!el._ty) return ok(); const parts = el._ty, kc = document.createElement('span'); kc.className = 'kc'; let p = 0, i = 0;
+    const tick = () => { if (rush) { parts.forEach(q => { q.t.textContent = q.s; q.u.textContent = ''; }); p = parts.length; } const q = parts[p]; if (!q) { rush ? kc.remove() : setTimeout(() => kc.remove(), el.tagName === 'H1' || el.tagName === 'H2' ? 900 : 120); delete el._ty; el.classList.add('done'); return ok(); }
+      const n = Math.min(q.s.length, i + (Math.random() < .15 ? 3 : 2)); i = n; q.t.textContent = q.s.slice(0, i); q.u.textContent = q.s.slice(i); q.t.after(kc);
+      if (i >= q.s.length) { p++; i = 0; } setTimeout(tick, speed + (Math.random() * speed * .8)); }; tick(); });
+  const vis = e => e.offsetParent !== null;
+  const tys = [...document.querySelectorAll('[data-ty]')].filter(vis); tys.forEach(prep);
+  // ドットで あらわれる 箱 (流れの 図・数字の 箱)
+  const pxIn = el => { el.classList.add('pxin'); const r = el.getBoundingClientRect(), S = 6, W = Math.ceil((r.width + 4) / S), H = Math.ceil((r.height + 4) / S), cv = document.createElement('canvas');
+    cv.className = 'pxv'; cv.width = W; cv.height = H; el.appendChild(cv); const c = cv.getContext('2d'), bg = getComputedStyle(document.body).backgroundColor; c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    const cells = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) cells.push([x, y]); cells.sort(() => Math.random() - .5);
+    return new Promise(ok => { let i = 0; const step = Math.ceil(cells.length / 22); const t = () => { if (rush) i = cells.length; for (let k = 0; k < step && i < cells.length; k++, i++) c.clearRect(cells[i][0], cells[i][1], 1, 1); if (i < cells.length) requestAnimationFrame(t); else { cv.remove(); ok(); } }; requestAnimationFrame(t); }); };
+  const boxes = [...document.querySelectorAll('.flow .st, .nums .num')];
+  boxes.forEach(b => { b.style.visibility = 'hidden'; });
+  // 画面に 入ったら 動かす。同じ かたまりの 中は 順番に
+  const queue = []; let busy = false, rush = false;
+  const run = async () => { if (busy) { rush = true; return; } busy = true; while (queue.length) { if (queue.length > 1) rush = true; const e = queue.shift(); await e(); } busy = false; rush = false; };
+  const io = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; const el = en.target; io.unobserve(el);
+    if (el.matches('[data-ty]')) queue.push(async () => { const cv = el.querySelector('canvas.pix'); if (cv) { draw(cv, ART[cv.dataset.art], 1, rush ? 0 : 500); big(cv); setTimeout(() => live(cv), rush ? 0 : 600); } await type(el, el.tagName === 'H1' || el.tagName === 'H2' ? 45 : 9); });
+    else if (el.matches('.flow, .nums')) queue.push(async () => { for (const b of el.querySelectorAll('.st, .num')) { b.style.visibility = ''; if (rush) continue; await Promise.race([pxIn(b), new Promise(r => setTimeout(r, 160))]); } if (el.matches('.nums')) document.documentElement.dataset.nums = 1; window.dispatchEvent(new Event('nums-on')); });
+    else if (el.matches('.bars')) queue.push(async () => { el.classList.add('on'); window.dispatchEvent(new Event('bars-on')); });
+    else if (el.id === 'sprite') queue.push(async () => { draw(el, BIG(), 1, rush ? 0 : 1200); if (!rush) await new Promise(r => setTimeout(r, 1200)); });
+    run(); }), { rootMargin: '0px 0px -12% 0px' });
+  [...tys.filter(e => !e.matches('.bye')), ...document.querySelectorAll('.flow, .nums, .bars, #sprite'), document.querySelector('.bye')].forEach(e => e && io.observe(e));
+  // 打って いる 途中で 先へ 進みたい 人の ため: クリック・キーで ぜんぶ 出す
+  const all = () => { queue.length = 0; document.querySelectorAll('[data-ty]').forEach(el => { (el._ty || []).forEach(q => { q.t.textContent = q.s; q.u.textContent = ''; }); delete el._ty; el.classList.add('done'); }); document.querySelectorAll('.kc, .pxv').forEach(e => e.remove()); boxes.forEach(b => b.style.visibility = ''); document.querySelectorAll('canvas.pix').forEach(cv => { draw(cv, ART[cv.dataset.art], 1, 0); live(cv); big(cv); }); document.querySelector('.bars')?.classList.add('on'); window.dispatchEvent(new Event('nums-on')); window.dispatchEvent(new Event('bars-on')); };
+  addEventListener('keydown', e => { if (e.key === 'Escape') all(); });
+  function BIG() { return ['....2......2....', '.....2....2.....', '...3333333333...', '...3444444443...', '...3454444543...', '...3454444543...', '...3444444443...', '...3444555443...', '...3333333333...', '.....111111.....', '..1111111111111.', '..2.11333311.2..', '....11311311....', '....11111111....', '....33....33....', '...333....333...']; }
+})();
+</script>
+<script>
+// ページの 下を 歩く ロボット (16×16 の ドット絵、2 コマで 歩く)
+(() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const P = { 1: '#8c1d1d', 2: '#e0b11c', 3: '#2b2520', 4: '#f4eedd', 5: '#3f9a3a' };
+  const HEAD = ['....2......2....', '.....2....2.....', '...3333333333...', '...3444444443...', '...3444454453...', '...3444454453...', '...3444444443...', '...3444445553...', '...3333333333...', '.....111111.....'];
+  const F = [HEAD.concat(['....11111111.2..', '...2.111111.....', '.....113311.....', '.....11..11.....', '....33....33....', '...33......33...']),
+             HEAD.concat(['...2.11111111...', '.....111111.2...', '.....113311.....', '......1111......', '......3333......', '.....33..33.....'])];
+  const ground = document.createElement('div'), cv = document.createElement('canvas'); ground.id = 'ground'; cv.id = 'walker'; cv.width = cv.height = 16; cv.setAttribute('aria-hidden', 'true'); document.body.append(ground, cv);
+  const c = cv.getContext('2d'), put = f => { c.clearRect(0, 0, 16, 16); F[f].forEach((r, y) => [...r].forEach((ch, x) => { if (P[ch]) { c.fillStyle = P[ch]; c.fillRect(x, y, 1, 1); } })); };
+  let lastY = scrollY, f = 0, acc = 0, idle;
+  const place = () => { const max = document.documentElement.scrollHeight - innerHeight, k = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0; cv.style.left = Math.round(k * (innerWidth - 56) + 4) + 'px'; };
+  put(0); place();
+  addEventListener('scroll', () => { const dy = scrollY - lastY; lastY = scrollY; if (!dy) return;
+    cv.classList.toggle('flip', dy < 0); acc += Math.abs(dy); if (acc > 24) { acc = 0; f ^= 1; put(f); }
+    place(); clearTimeout(idle); idle = setTimeout(() => { put(0); }, 180); }, { passive: true });
+  addEventListener('resize', place);
+})();
+</script>
+<script src="/lang.js?v=0801474e"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"bc997f3388e6407dbe2fcb42ff0bb479","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
