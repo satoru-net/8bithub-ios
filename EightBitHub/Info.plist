@@ -11,6 +11,8 @@
 	<key>CFBundlePackageType</key><string>APPL</string>
 	<key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>NSCameraUsageDescription</key><string>画像を 取り込む ときに カメラで 撮影 できます。</string>
+	<key>NSPhotoLibraryUsageDescription</key><string>画像を 取り込む ときに 写真を 選べます。</string>
 	<key>ITSAppUsesNonExemptEncryption</key><false/>
 	<key>LSRequiresIPhoneOS</key><true/>
 	<key>GCSupportsControllerUserInteraction</key><true/>
