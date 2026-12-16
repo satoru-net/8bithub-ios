@@ -146,12 +146,37 @@
   // 横向きの ときに 左右に とって おく 幅 (十字キーと A・B が 画面に かさならない ように、実際の 大きさから)
   const sideW = () => { let w = 150; ['#pad .dp', '#pad .ab'].forEach(q => { const e = document.querySelector(q); if (e) w = Math.max(w, e.getBoundingClientRect().width + 26); }); return Math.min(w, 260); };
   const size = () => { const el = scrEl(); if (!el) return;
-    if (!isFull) { el.style.width = el.style.height = ''; return; }
+    if (!isFull) { el.style.width = el.style.height = el.style.marginLeft = el.style.marginRight = ''; if (LAB.intPx) snap(el, el.getBoundingClientRect().width); return; }
     const old = document.documentElement.classList.contains('scr-old'), W0 = wrap.clientWidth - (old ? 12 : 0), wide = W0 > (wrap.clientHeight - bar.offsetHeight - 18) * 1.15, H = wide ? wrap.clientHeight - (document.documentElement.classList.contains('scr-old') ? 12 : 0) : wrap.clientHeight - bar.offsetHeight - 18, W = wide ? W0 - 2 * sideW() : W0, cs = getComputedStyle(el).aspectRatio.split('/'), cv = el.tagName === 'CANVAS';
     const ratio = cv ? el.width / el.height : (parseFloat(cs[0]) / parseFloat(cs[1] || 1) || 1.6);
     document.documentElement.classList.toggle('lab-wide', wide);
-    const h = wide ? H : Math.max(120, H - 200), w = Math.floor(Math.min(W, h * ratio));
-    el.style.width = w + 'px'; el.style.height = Math.floor(w / ratio) + 'px'; };
+    // パソコン (マウス) の 横長 全画面は、上下に 少し 余裕を のこす (ぎりぎりだと 上が 見切れて 見える。2026-12-16)
+    const pc = wide && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const h = wide ? (pc ? Math.floor(H * 0.94) : H) : Math.max(120, H - 200), w = Math.floor(Math.min(W, h * ratio));
+    el.style.width = w + 'px'; el.style.height = Math.floor(w / ratio) + 'px'; if (LAB.intPx) snap(el, w); };
+  // ドットを そろえる (整数倍、自動): 画面の 1 ドットを 実際の 画面の 点 (デバイスピクセル) の 整数倍に する (2026-12-16)。
+  // ふつうは 枠の 幅いっぱいに のばすので 2.37 倍 などに なり、ドットの 大きさが 2 点と 3 点で ばらつく (Linux の Firefox などで 目立つ)。
+  // 入る いちばん 大きい 整数倍に 小さく して、まん中に おく。拡大率 (devicePixelRatio) が 1.25 などでも そろう
+  const snap = (el, bw) => { const cv = el.tagName === 'CANVAS', W = cv ? el.width : 0, H = cv ? el.height : 0; if (!W || !H || !(bw > 0)) return;
+    const st = getComputedStyle(el), num = v => parseFloat(v) || 0, bb = st.boxSizing === 'border-box';
+    const bx = num(st.borderLeftWidth) + num(st.borderRightWidth) + num(st.paddingLeft) + num(st.paddingRight), by = num(st.borderTopWidth) + num(st.borderBottomWidth) + num(st.paddingTop) + num(st.paddingBottom);
+    const dpr = devicePixelRatio || 1, r = ((bw - bx) * dpr + 0.01) / W, n = Math.floor(r);
+    // 高解像度の 画面 (スマホ・Retina など 拡大率 2 以上) で 1 ドットが 4 点 以上 ある ときは ばらつきが 目に 見えないので そのまま。
+    // 小さく しすぎる (2 割 より 多く) ときも そのまま
+    if (n < 1 || (dpr >= 2 && r >= 4) || n / r < 0.8) return;
+    const cw = n * W / dpr, ch = n * H / dpr, d = (bw - bx - cw) / 2;
+    // 外がわの 余白は 今の 値 (スマホで はしまで 出す マイナスの 余白 など) に 半分ずつ 足して、まん中に そろえる
+    const ml = num(st.marginLeft), mr = num(st.marginRight);
+    el.style.width = (bb ? cw + bx : cw) + 'px'; el.style.height = (bb ? ch + by : ch) + 'px'; el.style.marginLeft = (ml + d) + 'px'; el.style.marginRight = (mr + d) + 'px'; };
+  LAB.intPx = false;
+  // 画面の 外がわ (#player) の 幅が 変わった ときも 合わせ直す (ゲームを 開いた・説明書を 出した など。窓の 大きさは 同じ でも 変わる)
+  let roW = -1; const ro = window.ResizeObserver ? new ResizeObserver(es => { const w = es[0].contentRect.width; if (LAB.intPx && Math.abs(w - roW) > .5) { roW = w; size(); } }) : null;
+  // 画面の ドット数 (256×224 と 256×240 など) が 変わった ときも
+  const mo = new MutationObserver(() => { if (LAB.intPx) size(); });
+  LAB.setInt = on => { LAB.intPx = !!on; document.documentElement.classList.toggle('int-px', LAB.intPx); const el = scrEl(), p = el && el.parentElement;
+    if (ro && p) { ro.disconnect(); roW = -1; if (LAB.intPx) ro.observe(p); } mo.disconnect(); if (LAB.intPx && el) mo.observe(el, { attributes: true, attributeFilter: ['width', 'height'] }); size(); };
+  LAB.sizeScr = () => size();
+  LAB.setInt(true);   // いつも 自動で そろえる (メニューは 作らない。2026-12-16 持ち主の 指示)
   const paintFull = () => { full.innerHTML = isFull ? FO : FI; full.title = isFull ? '全画面を やめる' : '全画面に する'; full.setAttribute('aria-label', full.title); full.setAttribute('aria-pressed', isFull); };
   LAB.setFull = on => { if (on === isFull) return; isFull = on; const de = document.documentElement;
     de.classList.toggle('lab-full', on); if (!on) de.classList.remove('lab-wide');
@@ -163,7 +188,7 @@
   let hadNative = false;
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(t => document.addEventListener(t, () => { const fe = document.fullscreenElement || document.webkitFullscreenElement; if (fe) hadNative = true; else if (hadNative) { hadNative = false; LAB.setFull(false); } size(); }));
   addEventListener('keydown', e => { if (e.key === 'Escape' && isFull) LAB.setFull(false); });
-  addEventListener('resize', () => { if (isFull) size(); });
+  addEventListener('resize', () => { if (isFull || LAB.intPx) size(); });
   { const f0 = LAB.fit; LAB.fit = () => { f0(); if (isFull) size(); }; }
   paintFull();
 })();
@@ -178,6 +203,7 @@
   if (!LAB || !bar) return;
   const mk = (tag, id, text) => { const e = document.createElement(tag); e.id = id; if (text) e.textContent = text; if (tag === 'button') e.type = 'button'; return e; };
   const svb = mk('button', 'svb', 'セーブ…'), ldb = mk('button', 'ldb', 'ロード…'), qsb = mk('button', 'qsb', '');
+  svb.insertAdjacentHTML('afterbegin', '<svg width="11" height="11" viewBox="0 0 11 11" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true" style="vertical-align:-1px;margin-right:8px"><rect x="0" y="0" width="10" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="2" y="1" width="5" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="3" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="5" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="2" y="5" width="7" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="0" y="10" width="11" height="1"/></svg>'); ldb.insertAdjacentHTML('afterbegin', '<svg width="11" height="11" viewBox="0 0 11 11" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true" style="vertical-align:-1px;margin-right:8px"><rect x="0" y="1" width="4" height="1"/><rect x="0" y="2" width="11" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="0" y="9" width="11" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="4" y="5" width="3" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/></svg>');   // 独自の ドット絵 アイコン (2026-12-16)。文字は 別の テキストに 残す (英語の おきかえ用)
   const slots = mk('div', 'slots');
   const res = mk('div', 'resume'), rest = mk('span', 'rest'), resb = mk('button', 'resb', 'つづきから 再開'), resx = mk('button', 'resx', '×'), msg = mk('div', 'smsg');
   qsb.hidden = res.hidden = msg.hidden = true; svb.disabled = ldb.disabled = true;   // セーブ・ロードは いつも 見せる (ゲームの 前は おせない) slots.setAttribute('role', 'dialog'); resx.setAttribute('aria-label', 'とじる');

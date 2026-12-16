@@ -47,6 +47,10 @@ final class HubViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     static let bridgeJS = """
     document.documentElement.classList.add('in-app', 'in-app-ios');
     window.HUB_APP = { platform: 'ios', version: '\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")' };
+    (function () { const s = document.createElement('style'); s.id = 'hub-app-css';
+      /* みんなの ゲーム (投稿) は アプリでは 出さない。新着順で #ugames.inmain が display: contents に なっても かくす */
+      s.textContent = 'html.in-app #ugames, html.in-app #games > #ugames.inmain, html.in-app #uplay, html.in-app button[data-slug], html.in-app #sharem [data-sh="shotx"] { display: none !important; }';
+      document.documentElement.appendChild(s); })();
     navigator.vibrate = function (p) { try { webkit.messageHandlers.hub.postMessage({ vibrate: Array.isArray(p) ? p : [p] }); } catch (_) {} return true; };
     """
 
@@ -60,7 +64,7 @@ final class HubViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
       addEventListener('load', () => { send('load', [location.href, document.title, document.body ? document.body.innerText.length : -1]);
         setTimeout(() => { const t = document.body.innerText, m = (t.match(/.{0,12}(NES|Famicom|ファミコン|任天堂|Nintendo).{0,12}/gi) || []).filter(x => !/[a-z]nes/i.test(x) || /NES/.test(x));
           const vis = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent !== null).length;
-          send('probe', ['words=' + m.length, m.slice(0, 5).join('|'), 'login=' + vis('#acct .who'), 'post=' + vis('#postbtn'), 'inapp=' + document.documentElement.classList.contains('in-app')]); }, 4000); }); })();
+          send('probe', ['words=' + m.length, m.slice(0, 5).join('|'), 'login=' + vis('#acct .who'), 'post=' + vis('#postbtn'), 'inapp=' + document.documentElement.classList.contains('in-app'), 'ugames=' + vis('#ugames,#uplay'), 'posts=' + [...document.querySelectorAll('button[data-slug]')].filter(e => e.offsetParent !== null).map(e => (e.parentElement.id || e.parentElement.className) + ':' + e.textContent.slice(0, 8)).slice(0, 5).join('|'), 'shotx=' + [...document.querySelectorAll('[data-sh="shotx"]')].map(e => getComputedStyle(e).display).join(','), 'sh=' + [...document.querySelectorAll('#sharem [data-sh]')].filter(e => getComputedStyle(e).display !== 'none').map(e => e.dataset.sh).join(',')]); }, 4000); }); })();
     """
     #endif
 

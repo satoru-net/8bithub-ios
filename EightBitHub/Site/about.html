@@ -193,7 +193,7 @@ b.onclick = () => { try { localStorage.setItem('re8-lang', L === 'en' ? 'ja' : '
 <script>
 (async () => { try {
   const d = await (await fetch('/list.json', { cache: 'no-cache' })).json(), J = document.documentElement.lang !== 'en';
-  const bs = [...new DOMParser().parseFromString(d.html, 'text/html').querySelectorAll('button[data-rom]')], id = b => b.dataset.rom.split('/').pop().replace(/\.nes$/, '');
+  const bs = [...new DOMParser().parseFromString(d.html, 'text/html').querySelectorAll('button[data-rom]')].filter(b => !('unlisted' in b.dataset)), id = b => b.dataset.rom.split('/').pop().replace(/\.nes$/, '');
   const ids = new Set(bs.map(id)), base = bs.filter(b => !(/_ja$/.test(id(b)) && ids.has(id(b).replace(/_ja$/, ''))));
   const own = base.filter(b => 'own' in b.dataset), ja = bs.filter(b => /_ja$/.test(id(b)));
   const au = new Set(base.filter(b => !('own' in b.dataset)).map(b => ((d.howto[id(b)] || {}).by || '').replace(/ ?\((音楽|music)[^)]*\)/g, '').split(/、|, /)[0].trim()).filter(Boolean));

@@ -139,7 +139,7 @@
     h.innerHTML = `<div class="uprof big">${avatar(d.name, 72, d.icon)}<div class="ui"><h1 class="ud"></h1><small class="uid">@${ea(d.name)}</small>` +
       '<p class="ubio" hidden></p>' +
       `<p class="ustat"><span><b>${d.posts}</b> <span>8BIT-HUB の ゲーム</span></span>` + (d.basic_posts ? `<span><b>${d.basic_posts}</b> <span>BASIC-HUB の 作品</span></span>` : '') + (d.me && d.stock ? `<span><b>${d.stock}</b> <span>ストック (自分だけ)</span></span>` : '') + (day ? `<span><span>登録</span> ${day}</span>` : '') + '</p>' +
-      '<p class="ulinks">' + (d.basic_posts ? `<a href="${ea(d.hub)}" target="_blank" rel="noopener"><span>BASIC-HUB の プロフィール</span> ↗</a>` : '') +   // BASIC-HUB で 作品を 出して いる 人だけ
+      '<p class="ulinks">' + (d.basic_posts ? `<a href="${ea(d.hub)}" target="_blank" rel="noopener"><span>BASIC-HUB の プロフィール</span></a>` : '') +   // BASIC-HUB で 作品を 出して いる 人だけ
 
       (d.me ? ' <a href="/#make" class="upost3"><span>＋ 作って 投稿する</span></a>' : '') + ' <a href="/" class="uall"><span>← みんなのゲーム</span></a></p></div></div>';
     h.querySelector('.ud').textContent = d.display;
@@ -154,6 +154,7 @@
 
   // 自分の ページ: AI (Meta の Muse など) と つなぐ。かぎ つきの MCP の URL を 作る。AI の 作品は ストックに 入り、ここで 遊んで 公開を えらぶ
   async function aiPanel(h) {
+    if (!/(^\?|&)ai(=|&|$)/.test(location.search)) return;   // 表には 出さない (2026-12-13 持ち主の 指示)。機能は そのまま: /u/ID?ai で 出る
     const box = document.createElement('div'); box.className = 'aiconn'; h.appendChild(box);
     const draw = async (url) => { const k = await api({ a: 'mcpkey' }); if (k.error) return;
       box.innerHTML = `<h3>🤖 <span>AI と つなぐ (Muse など)</span></h3>
@@ -226,7 +227,7 @@
   async function pickPost(id, b, fly = true) {
     const playing = !!(LAB.started && nes);
     markGame(null); H.cur = { id }; mark(id); if (window.h8played) h8played('p:' + id); document.getElementById('err').textContent = '';
-    try { history.replaceState(null, '', '/p/' + id); } catch (_) {}
+    try { history.replaceState(null, '', '/p/' + id + (window.sortQ ? sortQ() : '')); } catch (_) {}
     const ani = fly && b ? insertCart(b) : null;
     try {
       const d = await api({ a: 'get', id }); if (d.error) throw new Error(tt(d.error)); H.cur = d;
@@ -414,7 +415,9 @@
   let fexp = false;
   const fclamp = () => { const box = document.getElementById('gfav'); if (!box) return; let more = fw.querySelector('.fmore');
     if (!more) { more = Object.assign(document.createElement('a'), { href: '#', className: 'fmore' }); more.onclick = e => { e.preventDefault(); fexp = !fexp; fclamp(); }; box.after(more); }
-    const cs = [...box.children], sp = matchMedia('(max-width: 640px)').matches && cs.length > 0;
+    // PC でも「プレイした ゲーム」は 1 行 (横に すべらせる。2026-12-16)。お気に入りは PC では 今まで どおり
+    const isHist = (fw.querySelector('.fsw [aria-selected=true]') || {}).dataset?.m === 'hist';
+    const cs = [...box.children], sp = (matchMedia('(max-width: 640px)').matches || isHist) && cs.length > 0;
     box.classList.toggle('fscroll', sp && !fexp);   // スマホ: 1 行で 横に すべらせて 見る
     box.classList.toggle('ffit', cs.length <= 4);   // 4 本 までは 下の 一覧と 同じ 幅・同じ 位置に そろえる (右が あまって 左に よって 見えない ように)
     if (!sp) { more.hidden = true; return; }
@@ -426,7 +429,7 @@
   // ≡ メニューや 通知から: 一覧で お気に入り / プレイ履歴を 出す
   window.h8go = g => { if (typeof showGenre !== 'function' || document.body.classList.contains('upage')) { location.href = '/?g=' + g; return; }
     if (typeof tab === 'function' && !document.body.classList.contains('t-play')) tab('play', true);
-    fmode = g; try { localStorage.setItem(FM, g); } catch (_) {} const q = document.getElementById('gq'); if (q && q.value) q.value = '';
+    fmode = g; try { localStorage.setItem(FM, g); } catch (_) {} const q = document.getElementById('gq'); if (q && q.value) { q.value = ''; if (window.gqSync) gqSync(); }
     showGenre('all'); const w = document.getElementById('gfavw'); const to = w && !w.hidden ? w : document.getElementById('playlist');
     if (to) setTimeout(() => to.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); };
   document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); window.h8go(a.dataset.go); const sn = document.getElementById('sidenav'); if (sn && !sn.hidden) { const x = sn.querySelector('.sd-x'); if (x) x.click(); } });

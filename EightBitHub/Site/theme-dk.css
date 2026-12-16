@@ -32,7 +32,8 @@ html.fc.th-dk.dk #acct a.login, html.fc.th-dk.dk #acct .login { background: var(
   html.fc.th-dk.dk .mast #acct { position: fixed; top: auto; left: 0; bottom: 0; right: auto; width: 220px; box-sizing: border-box; padding: 12px 10px; border-top: 1px solid var(--line); background: var(--side); justify-content: space-between; z-index: 41; }
   html.fc.th-dk.dk .mast { padding-bottom: 64px; }
   html.fc.th-dk.dk .wrap { max-width: 1180px; padding: 20px 32px 40px; }
-  html.fc.th-dk.dk #games.gl, html.fc.th-dk.dk #ugames.gl { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px 18px; }
+  html.fc.th-dk.dk body.t-play:has(#gtitle[hidden]) .wrap { max-width: none; }   /* 一覧: サムネは 横メニューが 出ない 幅 (959 まで) と 同じ 大きさ (約 85)。画面が 広い ほど 列が ふえる (2026-12-15) */
+  html.fc.th-dk.dk #games.gl, html.fc.th-dk.dk #ugames.gl { grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 14px 10px; }
 }
 @media (max-width: 959px) {
   html.fc.th-dk.dk body { padding-bottom: 64px; }
@@ -112,9 +113,9 @@ html.fc.th-dk.dk #games button.cur::before, html.fc.th-dk.dk #ugames button.cur:
 html.fc.th-dk.dk #games button.cur > span, html.fc.th-dk.dk #ugames button.cur > span, html.fc.th-dk.dk #gfav button.cur > span { color: var(--ink) !important; }
 html.fc.th-dk.dk #games button > span, html.fc.th-dk.dk #gfav button > span, html.fc.th-dk.dk #ugames button > span .ut { color: var(--ink2); }
 @media (min-width: 960px) {
-  html.fc.th-dk.dk #gfav.gl { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px 18px; }
-  html.fc.th-dk.dk #gfav.fscroll > *, html.fc.th-dk.dk #gfav.fscroll.ffit > * { flex: 0 0 150px; }
-  html.fc.th-dk.dk #gfav.gl.fscroll { gap: 18px; }
+  html.fc.th-dk.dk #gfav.gl { grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 14px 10px; }
+  html.fc.th-dk.dk #gfav.fscroll > *, html.fc.th-dk.dk #gfav.fscroll.ffit > * { flex: 0 0 85px; }
+  html.fc.th-dk.dk #gfav.gl.fscroll { gap: 10px; }
 }
 html.fc.th-dk.dk #sec-fav .fsw a span { color: inherit !important; }
 
@@ -124,6 +125,8 @@ html.fc.th-dk.dk #sec-fav .fsw a span { color: inherit !important; }
   html.fc.th-dk.dk .mast nav { transform: translateY(110%); transition: transform .25s ease; }
   html.fc.th-dk.dk.navon .mast nav { transform: none; }
 }
+
+@media (min-width: 960px) { html.fc.th-dk.dk .mast nav > a#tabq { display: none !important; } }   /* 検索の ボタンは スマホの 下だけ */
 
 /* 左メニューの ジャンル (PC だけ、2026-12-11) */
 #sgen { display: none; }
@@ -226,3 +229,74 @@ html.fc.th-dk.dk #gqw:focus-within { outline-color: var(--acc); }   /* 検索窓
 /* アプリ (iPhone): <html class="in-app">。初版は ログイン なし: ログイン・投稿・AI と つなぐ (MCP キー) を 出さない。★ は 端末の 中だけ (2026-12-11) */
 html.in-app #acct .who, html.in-app #umenu, html.in-app #postbtn, html.in-app .upost, html.in-app .upost2, html.in-app .upost3, html.in-app .knote,
 html.in-app #learn [role="tab"][data-p="ai"], html.in-app #learn .lpane[data-p="ai"], html.in-app #pdlg { display: none !important; }
+/* アプリ (iPhone): 人が 投稿した ゲーム (#ugames、人の ページ #uplay) と 「スクショつきで X に投稿」 (絵を サーバーに 置く) も 出さない。App Store の 審査 向け (2026-12-17) */
+html.in-app #ugames, html.in-app #uplay, html.in-app #sharem [data-sh="shotx"] { display: none !important; }
+/* 名前の 〜…〜 は 小さい 2 行目 (index.html の 終わりの script) */
+#games button > span .gsub { display: block; font-size: .82em; font-weight: 400; opacity: .8; margin-top: 1px; }
+#games button[data-rom] > span:has(.gsub) { -webkit-line-clamp: 2; line-clamp: 2; }   /* 題は 2 行まで (〜…〜 も こみ)。あふれたら … */
+/* スマホ: ページが 横に ずれない ように (はみ出しは 切る。2026-12-12) */
+@media (max-width: 640px) { html, body { overflow-x: clip; } }
+/* スマホ: 遊んで いる 間の × は 消す (タップで 出る) */
+#gclose { transition: opacity .4s; } #gclose.xoff { opacity: 0; pointer-events: none; }
+/* 一覧の 上を つめる (2026-12-12)。PC: 見出し・ならび・検索を 1 行に。スマホ: 見出し・ジャンル・検索で 1 行、ならびで 1 行 */
+html.fc.th-dk.dk body.t-play #player:has(> #gtitle[hidden]) > #err:empty { display: none; }   /* 何も 出て いない エラー欄の 空き */
+html.fc.th-dk.dk body.t-play #playlist { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+html.fc.th-dk.dk #playlist > * { flex: 0 0 100%; min-width: 0; box-sizing: border-box; }
+html.fc.th-dk.dk #playlist > :is(.gh, #gcatw, #gqbtn, #gsort) { flex: none; margin: 0; }
+html.fc.th-dk.dk #playlist > .gh { margin-right: auto !important; }
+@media (min-width: 960px) {
+  html.fc.th-dk.dk #playlist > :is(.gh, #gsort) { order: -2; }
+  html.fc.th-dk.dk #playlist > #gqbtn { order: -3; }   /* 検索は 見出しの 左 (2026-12-14) */
+  /* ならびは 見出しの すぐ 右 (左よせ) (2026-12-14) */
+  html.fc.th-dk.dk #playlist:has(> #gsort:not([hidden])) > .gh { margin-right: 20px !important; }
+  html.fc.th-dk.dk #playlist > #gsort { margin-right: auto; }
+}
+html.fc.th-dk.dk #gqbtn.has { color: var(--acc) !important; border-color: var(--acc) !important; }   /* ことばで しぼって いる しるし */
+@media (max-width: 959px) {
+  html.fc.th-dk.dk #playlist > #gcatw > #gtabs.dd { left: auto; right: 0; }   /* ジャンルの 一覧が 右に はみ出さない ように */
+}
+html.fc.th-dk.dk body.t-play #player:has(> #gtitle:not([hidden])) ~ #playlist { margin-top: 28px; }   /* 遊んで いる とき: 上の 説明書と はなす */
+/* スマホ: 下タブが 出て いても フッターが 下まで 読める ように、タブの 高さ ぶん 空ける (2026-12-12) */
+@media (max-width: 959px) { html.fc.th-dk.dk footer.sitefoot { padding-bottom: calc(90px + env(safe-area-inset-bottom)); } }
+
+/* ゲームを 開いて いる 画面では、スマホの 下タブを 出さない。ゲームの 一覧まで スクロールしたら (html.atlist、index.html) 出す (2026-12-13) */
+@media (max-width: 959px) {
+  html.fc.th-dk.dk .mast nav { transition: transform .25s ease, visibility .25s; }
+  html.fc.th-dk.dk:not(.atlist) body.t-play:not(.nogame) .mast nav { transform: translateY(110%); visibility: hidden; }
+}
+
+/* セーブ・ロードの 窓 (fit.js の #slots)。ファミコン色 (クリーム色の 空き枠) の 名残を ダークに (2026-12-16) */
+html.fc.th-dk.dk #slotback { background: rgba(0,0,0,.6); }
+html.fc.th-dk.dk #slots { background: var(--panel) !important; color: var(--ink); border: 1px solid var(--line) !important; border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5) !important; }
+html.fc.th-dk.dk #slots b { color: var(--ink) !important; }
+html.fc.th-dk.dk #slots .none { color: var(--ink2) !important; }
+html.fc.th-dk.dk #slots button { background: var(--panel2) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; border-radius: 10px; box-shadow: none !important; }
+html.fc.th-dk.dk #slots button:not(:disabled):hover { border-color: var(--ink3) !important; }
+html.fc.th-dk.dk #slots button small { color: var(--ink2) !important; }
+html.fc.th-dk.dk #slots .pic { border: 1px solid var(--line) !important; border-radius: 6px; }
+/* 空きの 枠: 点線で うすく (ロードでは おせない) */
+html.fc.th-dk.dk #slots button:has(> span.pic) { background: transparent !important; border-style: dashed !important; }
+html.fc.th-dk.dk #slots button:disabled { opacity: 1 !important; background: transparent !important; color: var(--ink3) !important; border-style: dashed !important; cursor: default; }
+html.fc.th-dk.dk #slots button:disabled small { color: var(--ink3) !important; }
+html.fc.th-dk.dk #slots span.pic { background: var(--side) !important; border: 1px dashed var(--line) !important; }
+html.fc.th-dk.dk #slots #slotx { background: none !important; border: 0 !important; color: var(--ink2) !important; }
+html.fc.th-dk.dk #slots #slotx:hover { color: var(--ink) !important; }
+/* スマホの 下の メニュー: ページの 下の フッターが 見えて いる 間は 下に かくす (フッターの 字が メニューで かくれない ように、2026-12-16) */
+@media (max-width: 959px) {
+  html.fc.th-dk.dk .mast nav { transition: transform .2s ease, opacity .2s ease; }
+  html.fc.th-dk.dk.navoff .mast nav { transform: translateY(110%); opacity: 0; pointer-events: none; }
+}
+@media (max-width: 959px) and (prefers-reduced-motion: reduce) { html.fc.th-dk.dk .mast nav { transition: none; } }
+/* PC: サムネを 大きく (約 85 → 約 130。2026-12-16 ユーザーの 希望) */
+@media (min-width: 960px) {
+  html.fc.th-dk.dk #games.gl, html.fc.th-dk.dk #ugames.gl, html.fc.th-dk.dk #gfav.gl { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 18px 14px; }
+  html.fc.th-dk.dk #gfav.fscroll > *, html.fc.th-dk.dk #gfav.fscroll.ffit > * { flex: 0 0 133px; }
+  html.fc.th-dk.dk #games button, html.fc.th-dk.dk #ugames button, html.fc.th-dk.dk #gfav button { font-size: 12px; }
+}
+
+/* 全画面: PC の .wrap の 余白 (上 20・下 40) と 画面の 上の 8 を 消す。残ると 大きさの 計算より はみ出して 上が 見切れる (2026-12-16) */
+html.fc.th-dk.dk.lab-full .wrap { padding: 0 !important; max-width: none; }
+html.fc.th-dk.dk.lab-full #cv, html.fc.th-dk.dk.lab-full #scr { margin: 0 !important; }
+
+/* 外部サイトへの リンクに アイコン (ドット絵、2026-12-16)。この サイトの 中の リンクと mailto: には つけない。つけたくない ときは class="noext" */
+a[href^="http"]:not([href^="https://8bit-hub.satoru.net"]):not([href^="http://8bit-hub.satoru.net"]):not(.noext)::after { content: ""; display: inline-block; width: 9px; height: 9px; margin-left: 4px; vertical-align: 0; flex: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Crect x='0' y='2' width='1' height='7'/%3E%3Crect x='0' y='8' width='7' height='1'/%3E%3Crect x='6' y='5' width='1' height='4'/%3E%3Crect x='0' y='2' width='4' height='1'/%3E%3Crect x='5' y='0' width='4' height='1'/%3E%3Crect x='8' y='0' width='1' height='4'/%3E%3Crect x='7' y='1' width='1' height='1'/%3E%3Crect x='6' y='2' width='1' height='1'/%3E%3Crect x='5' y='3' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3C/svg%3E") no-repeat center / contain; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Crect x='0' y='2' width='1' height='7'/%3E%3Crect x='0' y='8' width='7' height='1'/%3E%3Crect x='6' y='5' width='1' height='4'/%3E%3Crect x='0' y='2' width='4' height='1'/%3E%3Crect x='5' y='0' width='4' height='1'/%3E%3Crect x='8' y='0' width='1' height='4'/%3E%3Crect x='7' y='1' width='1' height='1'/%3E%3Crect x='6' y='2' width='1' height='1'/%3E%3Crect x='5' y='3' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3C/svg%3E") no-repeat center / contain; }
