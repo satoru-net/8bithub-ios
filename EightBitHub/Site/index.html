@@ -314,7 +314,7 @@
 </style>
 <link rel="stylesheet" href="/theme-fc.css?v=3bf92c00">
 <link rel="stylesheet" href="/themes.css?v=7b483da8">
-<link rel="stylesheet" href="/theme-dk.css?v=3a4c1e18">
+<link rel="stylesheet" href="/theme-dk.css?v=3578b075">
 <!-- テーマの 切りかえ (ホワイト・ダーク・ピンク・ターミナル) は 2026-12-11 に やめた。ダーク 1 つ -->
 </head>
 <body>
@@ -795,7 +795,7 @@ function start(code) {
   showErr('');
   window.re8runs = (window.re8runs || 0) + 1; runRom(r.rom, 'プログラム ' + r.code + ' バイト', true);
 }
-const RV = '443900';   // ROM の 読み直し用の 番号 (bust.sh が 書きかえる)
+const RV = '445618';   // ROM の 読み直し用の 番号 (bust.sh が 書きかえる)
 let curRom = null, lastRom = null, lastLabel = '';
 // 画面の 上下 8 ドットを かくす (NES の 仕様: 昔の テレビでは 見えない ところ。JSNES も そこは 黒で ぬる)。ぜんぶの ゲームで かくす。出したい ゲームだけ 説明書に ovs: 0
 // スマホを 横に したら、遊んで いる ときは 自動で 全画面 (横向きの 配置) に する。縦に もどしたら もとに もどす
@@ -1200,7 +1200,9 @@ window.secHeads = () => {
   const g = $('games'), mk = (id, ja, en, sja, sen) => $(id) || Object.assign(document.createElement('div'), { id, className: 'gsec', innerHTML: `<b data-en="${en}">${ja}</b><small data-en="${sen}">${sja}</small>` });
   const hO = mk('sec-open', '8BIT ゲーム', '8-bit games', '公開されて いる ゲームで、許可された ものを プレイ できます', 'Play published games whose authors gave permission');
   // 自家製 (この サイトの サンプル) と 投稿された ゲームは 「みんなの ゲーム」 に まとめる (2026-12-10 持ち主の 指示)。投稿の 札 (#ugames) は この すぐ 下に 続く
-  const hS = mk('sec-own', 'みんなのゲーム', 'Community games', '8BIT-HUB ユーザーに よる 作品', 'Works by 8BIT-HUB users');
+  // アプリ (in-app) では 投稿を 出さない ので、見出しは 「サンプル」 (この サイトが 作った 見本) に する (2026-12-17 App Store 審査 向け)
+  const hS = document.documentElement.classList.contains('in-app') ? mk('sec-own', 'サンプル', 'Samples', '8BIT-HUB が 作った 見本の ゲーム', 'Sample games made by 8BIT-HUB')
+    : mk('sec-own', 'みんなのゲーム', 'Community games', '8BIT-HUB ユーザーに よる 作品', 'Works by 8BIT-HUB users');
   if (!hS.querySelector('.upost2')) { const a = Object.assign(document.createElement('a'), { href: '/#make', className: 'upost2', textContent: window.LANG === 'en' ? '+ Make and post' : '＋ 作って 投稿する' }); a.onclick = e => { e.preventDefault(); tab('make', true); }; hS.appendChild(a); }
   if (window.LANG === 'en') [hO, hS].forEach(h => h.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset.en; }));
   const bs = [...g.querySelectorAll(':scope > button')], o = bs.find(x => !('own' in x.dataset)), w = bs.find(x => 'own' in x.dataset);

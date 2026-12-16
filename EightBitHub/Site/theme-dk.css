@@ -230,7 +230,7 @@ html.fc.th-dk.dk #gqw:focus-within { outline-color: var(--acc); }   /* 検索窓
 html.in-app #acct .who, html.in-app #umenu, html.in-app #postbtn, html.in-app .upost, html.in-app .upost2, html.in-app .upost3, html.in-app .knote,
 html.in-app #learn [role="tab"][data-p="ai"], html.in-app #learn .lpane[data-p="ai"], html.in-app #pdlg { display: none !important; }
 /* アプリ (iPhone): 人が 投稿した ゲーム (#ugames、人の ページ #uplay) と 「スクショつきで X に投稿」 (絵を サーバーに 置く) も 出さない。App Store の 審査 向け (2026-12-17) */
-html.in-app #ugames, html.in-app #uplay, html.in-app #sharem [data-sh="shotx"] { display: none !important; }
+html.in-app #ugames, html.in-app #games > #ugames.inmain, html.in-app #games > #ugames.inmain > button, html.in-app #uplay, html.in-app #sharem [data-sh="shotx"] { display: none !important; }
 /* 名前の 〜…〜 は 小さい 2 行目 (index.html の 終わりの script) */
 #games button > span .gsub { display: block; font-size: .82em; font-weight: 400; opacity: .8; margin-top: 1px; }
 #games button[data-rom] > span:has(.gsub) { -webkit-line-clamp: 2; line-clamp: 2; }   /* 題は 2 行まで (〜…〜 も こみ)。あふれたら … */
